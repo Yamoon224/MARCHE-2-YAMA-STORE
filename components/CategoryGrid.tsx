@@ -1,10 +1,12 @@
 import Link from "next/link";
+import { groupAisles } from "@/lib/catalog/aisles";
 import type { Category } from "@/lib/catalog/types";
 import { ImageWithFallback } from "./ImageWithFallback";
 import { SectionHead } from "./SectionHead";
 
 export function CategoryGrid({ categories }: { categories: Category[] }) {
-  if (categories.length === 0) return null;
+  const aisles = groupAisles(categories);
+  if (aisles.length === 0) return null;
 
   return (
     <section id="categories" className="mx-auto mb-8 mt-10 w-[min(1200px,calc(100%-22px))] sm:mt-[54px] sm:w-[min(1200px,calc(100%-44px))]" aria-labelledby="categories-titre">
@@ -15,8 +17,8 @@ export function CategoryGrid({ categories }: { categories: Category[] }) {
         href="/aisles"
         linkLabel="Voir les produits →"
       />
-      <ul className="grid grid-cols-3 gap-2.5 sm:gap-[15px] lg:grid-cols-6">
-        {categories.map((c) => (
+      <ul className="grid grid-cols-2 gap-2.5 min-[420px]:grid-cols-3 sm:grid-cols-4 sm:gap-[15px]">
+        {aisles.map(({ category: c, children }) => (
           <li key={c.slug}>
             <Link
               href={`/aisles/${c.slug}`}
@@ -33,6 +35,9 @@ export function CategoryGrid({ categories }: { categories: Category[] }) {
                 </span>
               )}
               <b className="block text-xs leading-tight sm:text-[13px]">{c.name}</b>
+              {children.length > 0 && (
+                <span className="mt-1 line-clamp-2 block text-[10px] leading-snug text-muted sm:text-[11px]">{children.map((k) => k.name).join(" · ")}</span>
+              )}
             </Link>
           </li>
         ))}

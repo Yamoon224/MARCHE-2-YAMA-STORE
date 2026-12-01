@@ -21,6 +21,8 @@ export type Category = {
   id: number;
   slug: string;
   name: string;
+  /** Rayon parent ; absent pour un grand rayon. */
+  parentId?: number | null;
   icon?: string | null;
   imageUrl?: string | null;
   /** Rayon affiché comme section de l'accueil (titre et sous-titre pilotés depuis le backoffice). */

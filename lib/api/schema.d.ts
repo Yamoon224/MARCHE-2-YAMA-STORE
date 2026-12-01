@@ -156,6 +156,41 @@ export interface paths {
         put?: never;
         /** Créer un produit */
         post: operations["02c4b6197db0f817d1b3ad5b54a7f33e"];
+        /** Vider le catalogue : supprime définitivement TOUS les produits (même supprimés), leurs images et les commandes qui les contiennent. Administrateur seulement. */
+        delete: operations["129f349d6e1d4498961fefb7b40e295c"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/catalog/products/import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Import en masse (lignes déjà lues depuis un CSV, XLSX ou SQL) : crée ou met à jour par référence ; `dry_run` simule sans rien enregistrer */
+        post: operations["02c6cdff73c9c8b7f3b32f319b3ad220"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/catalog/products/purge-preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Ce que supprimerait « Vider le catalogue » : produits et commandes liées. Administrateur seulement. */
+        get: operations["aef5204521906b5e08c1acf770367bd3"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1666,6 +1701,50 @@ export interface components {
             track_stock?: boolean;
             is_active?: boolean;
         };
+        ProductImportRow: {
+            /** @description Numéro de ligne dans le fichier (pour le compte rendu) */
+            row?: number;
+            name: string;
+            /** @description Clé de rapprochement ; générée depuis external_id ou le nom si absente */
+            sku?: string | null;
+            external_id?: string | null;
+            barcode?: string | null;
+            description?: string | null;
+            /** @description Nom du rayon (créé s’il n’existe pas) */
+            category?: string | null;
+            /** @enum {string|null} */
+            sale_unit?: "piece" | "kg" | "l" | null;
+            is_weight_variable?: boolean | null;
+            price_minor?: number | null;
+            compare_at_price_minor?: number | null;
+            vat_rate_bp?: number | null;
+            track_stock?: boolean | null;
+            is_active?: boolean | null;
+            /** @description URL d’images (10 au plus) */
+            images?: string[];
+        };
+        ProductImportRequest: {
+            /** @description 5 000 lignes au plus */
+            rows: components["schemas"]["ProductImportRow"][];
+            dry_run?: boolean;
+        };
+        ProductImportReport: {
+            dry_run: boolean;
+            created: number;
+            updated: number;
+            failed: number;
+            categories_created: string[];
+            errors: {
+                row: number;
+                name: string;
+                messages: string[];
+            }[];
+            warnings: {
+                row: number;
+                name: string;
+                message: string;
+            }[];
+        };
         MediaUpload: {
             url: string;
         };
@@ -1684,6 +1763,8 @@ export interface components {
             id: number;
             name: string;
             slug: string;
+            /** @description Rayon parent ; null pour un grand rayon */
+            parent_id?: number | null;
             icon?: string | null;
             image_url?: string | null;
             position?: number;
@@ -2628,6 +2709,8 @@ export interface operations {
         parameters: {
             query?: {
                 q?: string;
+                /** @description Uniquement les produits de ce rayon */
+                category_id?: number;
                 /** @description with : y compris supprimés ; only : uniquement les supprimés */
                 trashed?: "with" | "only";
                 page?: number;
@@ -2677,6 +2760,125 @@ export interface operations {
             };
             /** @description Validation */
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "129f349d6e1d4498961fefb7b40e295c": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /**
+                     * @description Confirmation explicite
+                     * @enum {string}
+                     */
+                    confirm: "VIDER";
+                    /**
+                     * @description Obligatoire quand des commandes sont liées aux produits : confirme leur suppression
+                     * @enum {string}
+                     */
+                    confirm_orders?: "SUPPRIMER";
+                };
+            };
+        };
+        responses: {
+            /** @description Catalogue vidé */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data?: {
+                            deleted?: number;
+                            orders_deleted?: number;
+                        };
+                    };
+                };
+            };
+            /** @description Réservé aux administrateurs */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Confirmation absente */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "02c6cdff73c9c8b7f3b32f319b3ad220": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProductImportRequest"];
+            };
+        };
+        responses: {
+            /** @description Compte rendu de l'import */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data?: components["schemas"]["ProductImportReport"];
+                    };
+                };
+            };
+            /** @description Requête invalide (trop de lignes…) */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    aef5204521906b5e08c1acf770367bd3: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Décompte */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data?: {
+                            products?: number;
+                            orders?: number;
+                        };
+                    };
+                };
+            };
+            /** @description Réservé aux administrateurs */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };
