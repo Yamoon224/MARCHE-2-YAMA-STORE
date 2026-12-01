@@ -12,7 +12,8 @@ import {
 } from "@/lib/checkout/checkout";
 import { formatMoney } from "@/lib/format";
 
-import { CardIcon, CashIcon, ScooterIcon, StoreIcon } from "./icons";
+import { CashIcon, ScooterIcon, StoreIcon } from "./icons";
+import { MastercardLogo, VisaLogo } from "./PaymentLogos";
 
 type Slot = { id: number; starts_at: string; ends_at: string; remaining: number };
 
@@ -229,9 +230,16 @@ export function CheckoutView() {
             {(Object.keys(PAYMENT_LABELS) as PaymentMethod[]).map((value) => (
               <label key={value} className="flex min-h-11 items-center gap-2">
                 <input type="radio" name="method" checked={method === value} onChange={() => setMethod(value)} />
-                <span aria-hidden="true" className="text-brand-green">
-                  {value === "card" ? <CardIcon /> : <CashIcon />}
-                </span>
+                {value === "card" ? (
+                  <span className="flex items-center gap-1">
+                    <VisaLogo />
+                    <MastercardLogo />
+                  </span>
+                ) : (
+                  <span aria-hidden="true" className="text-brand-green">
+                    <CashIcon />
+                  </span>
+                )}
                 {PAYMENT_LABELS[value]}
               </label>
             ))}
