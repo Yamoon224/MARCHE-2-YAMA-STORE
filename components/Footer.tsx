@@ -1,9 +1,10 @@
 import Link from "next/link";
+import { SHOP } from "@/lib/shop";
 
 export function Footer() {
   return (
     <footer className="mt-8 bg-[#17251b] pb-5 pt-9 text-[#dce8dd]">
-      <div className="mx-auto grid w-[min(1200px,calc(100%-28px))] gap-8 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+      <div className="mx-auto grid w-[min(1200px,calc(100%-28px))] gap-8 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.3fr_1fr]">
         <div>
           <b className="font-display text-2xl font-extrabold text-white">MARCHÉ DE YAMA</b>
           <p className="mt-1.5 text-[13px] leading-7 text-[#b7c7b9]">
@@ -27,6 +28,26 @@ export function Footer() {
             <li><Link href="/orders" className="block py-2.5 hover:text-white">Mes commandes</Link></li>
           </ul>
         </nav>
+        <section aria-labelledby="boutique-titre">
+          <h3 id="boutique-titre" className="mb-2 text-[15px] font-extrabold text-white">Notre boutique à Charenton-le-Pont</h3>
+          <address className="text-sm not-italic leading-7 text-[#b7c7b9]">
+            {SHOP.address}
+            {SHOP.phone && (
+              <>
+                <br />
+                <a href={`tel:${SHOP.phone.replace(/[^+\d]/g, "")}`} className="font-bold text-white hover:underline">{SHOP.phone}</a>
+              </>
+            )}
+          </address>
+          {SHOP.hours.length > 0 && (
+            <ul className="mt-1 text-sm leading-7 text-[#b7c7b9]">
+              {SHOP.hours.map((h) => <li key={h}>{h}</li>)}
+            </ul>
+          )}
+          <a href={SHOP.routeUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-11 items-center font-bold text-[#ffdc37] hover:underline">
+            Itinéraire →
+          </a>
+        </section>
         <div>
           <h3 className="mb-2 text-[15px] font-extrabold text-white">Paiement</h3>
           <p className="text-sm leading-7 text-[#b7c7b9]">
