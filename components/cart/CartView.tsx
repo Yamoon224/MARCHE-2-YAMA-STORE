@@ -4,6 +4,7 @@ import Link from "next/link";
 import { QUANTITY_STEP, formatQuantity, lineTotalMinor } from "@/lib/cart/cart";
 import { useCart } from "@/lib/cart/CartProvider";
 import { formatMoney } from "@/lib/format";
+import { PickupNotice } from "@/components/PickupNotice";
 
 export function CartView() {
   const { cart, ready, subtotalMinor, setQuantity, remove, clear } = useCart();
@@ -23,6 +24,7 @@ export function CartView() {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_380px] lg:items-start">
+      <div className="grid gap-4">
       <ul className="grid gap-3">
         {cart.lines.map((line) => {
           const step = QUANTITY_STEP[line.saleUnit];
@@ -65,6 +67,8 @@ export function CartView() {
           );
         })}
       </ul>
+      <PickupNotice />
+      </div>
 
       <aside className="h-fit rounded-[20px] border border-line bg-white p-5 lg:sticky lg:top-40">
         <h2 className="font-display text-xl font-extrabold">Récapitulatif</h2>

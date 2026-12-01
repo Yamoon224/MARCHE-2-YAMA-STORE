@@ -6,7 +6,7 @@ import { Hero } from "@/components/Hero";
 import { ProductList } from "@/components/ProductList";
 import { ProductRail } from "@/components/ProductRail";
 import { RecipeSection } from "@/components/RecipeSection";
-import { fetchBanners, fetchCategories, fetchRecipes } from "@/lib/api/content";
+import { fetchBanners, fetchCategories, fetchDeliveryZones, fetchRecipes } from "@/lib/api/content";
 import { fetchProducts } from "@/lib/api/products";
 
 // Tout le contenu vient de l'API. Chaque section se charge en flux et disparaît si l'API ne répond pas :
@@ -32,7 +32,9 @@ export default function Home() {
       <Suspense>
         <LiveRail id="promos" title="Les bons plans Yama" subtitle="Des prix en baisse, tant qu'il y en a." href="/aisles" query={{ promo: true, perPage: 4 }} />
       </Suspense>
-      <DeliveryBanner />
+      <Suspense fallback={<DeliveryBanner />}>
+        <LiveDelivery />
+      </Suspense>
       <Suspense>
         <LiveCatalogue />
       </Suspense>
@@ -43,6 +45,11 @@ export default function Home() {
 async function LiveHero() {
   await connection();
   return <Hero banners={(await fetchBanners()) ?? []} />;
+}
+
+async function LiveDelivery() {
+  await connection();
+  return <DeliveryBanner zones={(await fetchDeliveryZones()) ?? []} />;
 }
 
 async function LiveCategories() {

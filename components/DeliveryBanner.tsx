@@ -1,6 +1,8 @@
 import Link from "next/link";
+import type { DeliveryZoneFee } from "@/lib/api/content";
+import { formatMoney } from "@/lib/format";
 
-export function DeliveryBanner() {
+export function DeliveryBanner({ zones = [] }: { zones?: DeliveryZoneFee[] }) {
   return (
     <section
       id="livraison"
@@ -16,6 +18,17 @@ export function DeliveryBanner() {
           </p>
         </div>
       </div>
+      {zones.length > 0 && (
+        <ul className="grid w-full gap-1 text-xs min-[560px]:w-auto sm:text-sm" aria-label="Tarifs de livraison">
+          {zones.map((z) => (
+            <li key={z.id} className="flex justify-between gap-4">
+              <span>{z.name}</span>
+              <b>{formatMoney(z.feeMinor)}</b>
+            </li>
+          ))}
+          <li className="flex justify-between gap-4"><span>Retrait en magasin</span><b>Gratuit</b></li>
+        </ul>
+      )}
       <Link href="/aisles" className="inline-flex min-h-11 w-full items-center justify-center whitespace-nowrap rounded-full bg-[#ffdc37] px-5 py-2.5 text-sm font-extrabold text-[#5a3500] min-[560px]:w-auto sm:px-[22px] sm:text-base">
         Commander maintenant →
       </Link>

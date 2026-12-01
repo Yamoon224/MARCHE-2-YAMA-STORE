@@ -3,7 +3,7 @@ export const NAV = [
   { href: "/", label: "Accueil" },
   { href: "/#categories", label: "Catégories", section: "categories" },
   { href: "/#combos", label: "Combos africains", section: "combos" },
-  { href: "/#populaires", label: "Nos produits", section: "populaires" },
+  { href: "/aisles", label: "Nos produits" },
   { href: "/#livraison", label: "Livraison", section: "livraison" },
   { href: "/tracking", label: "Suivre ma commande" },
 ];

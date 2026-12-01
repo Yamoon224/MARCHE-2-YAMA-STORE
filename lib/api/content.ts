@@ -17,13 +17,31 @@ export async function fetchCategories(client: ApiClient = api): Promise<Category
   }
 }
 
+/** Anciennes bannières saisies avec /rayons : la route réelle de la vitrine est /aisles. */
+export function normalizeCtaUrl(url: string): string {
+  return url.replace(/^\/rayons(?=\/|$)/, "/aisles");
+}
+
+export type DeliveryZoneFee = { id: number; name: string; feeMinor: number; freeAboveMinor: number | null; minOrderMinor: number };
+
+/** Barème de livraison public (zones actives), ou `null` si l'API est injoignable. */
+export async function fetchDeliveryZones(client: ApiClient = api): Promise<DeliveryZoneFee[] | null> {
+  try {
+    const { data, error } = await client.GET("/api/v1/delivery/zones", { ...REQUEST, signal: signal() });
+    if (error || !data) return null;
+    return (data.data ?? []).map((z) => ({ id: z.id, name: z.name, feeMinor: z.fee_minor, freeAboveMinor: z.free_above_minor ?? null, minOrderMinor: z.min_order_minor }));
+  } catch {
+    return null;
+  }
+}
+
 /** Bannières du carrousel d'accueil, ou `null` si l'API est injoignable. */
 export async function fetchBanners(client: ApiClient = api): Promise<Banner[] | null> {
   try {
     const { data, error } = await client.GET("/api/v1/banners", { ...REQUEST, signal: signal() });
     if (error || !data) return null;
     return (data.data ?? []).map((b) => ({
-      id: b.id, title: b.title, eyebrow: b.eyebrow, text: b.text, ctaLabel: b.cta_label, ctaUrl: b.cta_url, imageUrl: b.image_url,
+      id: b.id, title: b.title, eyebrow: b.eyebrow, text: b.text, ctaLabel: b.cta_label, ctaUrl: normalizeCtaUrl(b.cta_url), imageUrl: b.image_url,
     }));
   } catch {
     return null;
@@ -35,7 +53,8 @@ export async function fetchRecipes(client: ApiClient = api): Promise<Recipe[] | 
   try {
     const { data, error } = await client.GET("/api/v1/recipes", { ...REQUEST, signal: signal() });
     if (error || !data) return null;
-    return (data.data ?? []).map((r) => ({
+    // Un combo sans ingrédient ou sans prix n'est pas commandable : on ne l'affiche pas.
+    return (data.data ?? []).filter((r) => r.items.length > 0 && r.total_minor > 0).map((r) => ({
       id: r.id,
       slug: r.slug,
       name: r.name,
