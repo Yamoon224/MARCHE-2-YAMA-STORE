@@ -64,19 +64,31 @@ async function OrderDetail({ params, searchParams }: Props) {
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-[26px] font-extrabold sm:text-[32px]">{order.number ?? `Commande ${order.id.slice(0, 8)}`}</h1>
-          <p className="mt-1 text-sm text-black/60">
-            Conservez ce numéro : avec l&apos;e-mail de votre commande, il permet de la suivre à tout moment sur{" "}
-            <Link href="/tracking" className="text-brand-red underline">la page de suivi</Link>, même sans compte.
-          </p>
-          <div className="mt-4"><GuestAccountPrompt /></div>
         <StatusBadge status={order.status} />
       </div>
+      <p className="mt-1 text-sm text-black/60">
+        Conservez ce numéro : avec l&apos;e-mail de votre commande, il permet de la suivre à tout moment sur{" "}
+        <Link href="/tracking" className="text-brand-red underline">la page de suivi</Link>, même sans compte.
+      </p>
 
       {paiement === undefined && reclamationOk && <p role="status" className="mt-4 rounded-lg bg-brand-green/10 p-3 text-sm">Votre réclamation a bien été enregistrée : nous l&apos;examinons et revenons vers vous.</p>}
 
       {notice && order.status === "awaiting_payment" && (
         <p role="status" className="mt-4 rounded-lg bg-brand-green/10 p-3 text-sm">{notice}</p>
       )}
+
+      {canPay(order.status) && paiement !== "cash_on_delivery" && (
+        <div className="mt-4 flex flex-col gap-3">
+          <p className="text-sm text-black/70">Paiement en attente : votre commande est réservée quelques minutes.</p>
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <PayByCardButton orderId={order.id} />
+            <PayByCashButton orderId={order.id} delivery={order.fulfillment === "delivery"} />
+          </div>
+        </div>
+      )}
+
+      {/* On ne propose de créer un compte qu'une fois le règlement passé : tant qu'il reste à payer, le paiement est la seule action. */}
+      {!canPay(order.status) && <div className="mt-4"><GuestAccountPrompt /></div>}
 
       {shouldShowTracking(order.status, order.fulfillment) && <TrackingPanel orderId={order.id} />}
 
@@ -146,15 +158,6 @@ async function OrderDetail({ params, searchParams }: Props) {
       </section>
 
       <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center [&_button]:min-h-11 [&>a]:inline-flex [&>a]:min-h-11 [&>a]:items-center">
-        {canPay(order.status) && paiement !== "cash_on_delivery" && (
-          <div className="flex flex-col gap-3">
-            <p className="text-sm text-black/70">Paiement en attente : votre commande est réservée quelques minutes.</p>
-            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <PayByCardButton orderId={order.id} />
-              <PayByCashButton orderId={order.id} delivery={order.fulfillment === "delivery"} />
-            </div>
-          </div>
-        )}
         {canCancel(order.status) && <CancelOrderButton orderId={order.id} />}
         <Link href="/orders" className="text-sm text-brand-green underline">Toutes mes commandes</Link>
       </div>
