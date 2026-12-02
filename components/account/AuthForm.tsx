@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { PasswordInput } from "@/components/PasswordInput";
@@ -79,6 +80,10 @@ export function AuthForm({ next }: { next?: string }) {
           className={field}
         />
       </label>
+
+      {mode === "login" && (
+        <Link href="/forgot-password" className="-mt-2 self-end text-sm text-brand-green hover:underline">Mot de passe oublié ?</Link>
+      )}
 
       {error && (
         <p role="alert" className="rounded-lg bg-brand-red/10 p-3 text-sm text-brand-red">
