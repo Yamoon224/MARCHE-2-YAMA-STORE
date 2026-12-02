@@ -31,6 +31,12 @@ export function Pagination({ page, lastPage, basePath, params = {} }: Props) {
   return (
     <nav aria-label="Pagination" className="mt-8 flex flex-wrap items-center justify-center gap-2">
       {page > 1 ? (
+        <Link href={href(1)} aria-label="Première page" className={`${item} border-line bg-white hover:border-brand-green`}>«</Link>
+      ) : (
+        <span aria-hidden="true" className={`${item} border-line bg-white opacity-40`}>«</span>
+      )}
+
+      {page > 1 ? (
         <Link href={href(page - 1)} rel="prev" className={`${item} border-line bg-white hover:border-brand-green`}>
           ‹ Précédent
         </Link>
@@ -60,6 +66,12 @@ export function Pagination({ page, lastPage, basePath, params = {} }: Props) {
         </Link>
       ) : (
         <span aria-disabled="true" className={`${item} border-line bg-white opacity-40`}>Suivant ›</span>
+      )}
+
+      {page < lastPage ? (
+        <Link href={href(lastPage)} aria-label="Dernière page" className={`${item} border-line bg-white hover:border-brand-green`}>»</Link>
+      ) : (
+        <span aria-hidden="true" className={`${item} border-line bg-white opacity-40`}>»</span>
       )}
     </nav>
   );

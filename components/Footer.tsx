@@ -29,14 +29,25 @@ export function Footer() {
           </ul>
         </nav>
         <section aria-labelledby="boutique-titre">
-          <h3 id="boutique-titre" className="mb-2 text-[15px] font-extrabold text-white">Notre boutique :</h3>
+          <h3 id="boutique-titre" className="mb-2 text-[15px] font-extrabold text-white">Notre boutique</h3>
           <address className="text-sm not-italic leading-6 text-[#b7c7b9]">
             Marché de YAMA
             <br />
             22 rue de Paris
             <br />
             94220 Charenton-le-Pont
+            {SHOP.phone && (
+              <>
+                <br />
+                <a href={`tel:${SHOP.phone.replace(/[^+\d]/g, "")}`} className="font-bold text-white hover:underline">{SHOP.phone}</a>
+              </>
+            )}
           </address>
+          {SHOP.hours.length > 0 && (
+            <ul className="mt-1 text-sm leading-7 text-[#b7c7b9]">
+              {SHOP.hours.map((h) => <li key={h}>{h}</li>)}
+            </ul>
+          )}
           <a href={SHOP.routeUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-11 items-center font-bold text-[#ffdc37] hover:underline">
             Itinéraire →
           </a>
