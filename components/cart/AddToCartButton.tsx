@@ -11,7 +11,7 @@ export function AddToCartButton({ product, variant = "wide" }: { product: Produc
   const [added, setAdded] = useState(false);
 
   function handleClick() {
-    add({ productId: product.id, name: product.name, saleUnit: product.saleUnit, unitPriceMinor: product.priceMinor });
+    add({ productId: product.id, name: product.name, imageUrl: product.imageUrl ?? product.images?.[0], saleUnit: product.saleUnit, unitPriceMinor: product.priceMinor });
     setAdded(true);
     window.setTimeout(() => setAdded(false), 1200);
   }

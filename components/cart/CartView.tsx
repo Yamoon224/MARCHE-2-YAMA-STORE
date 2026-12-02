@@ -4,6 +4,7 @@ import Link from "next/link";
 import { QUANTITY_STEP, formatQuantity, lineTotalMinor } from "@/lib/cart/cart";
 import { useCart } from "@/lib/cart/CartProvider";
 import { formatMoney } from "@/lib/format";
+import { ImageWithFallback } from "@/components/ImageWithFallback";
 import { PickupNotice } from "@/components/PickupNotice";
 
 export function CartView() {
@@ -28,13 +29,22 @@ export function CartView() {
       <ul className="grid gap-3">
         {cart.lines.map((line) => {
           const step = QUANTITY_STEP[line.saleUnit];
-          const base = { productId: line.productId, name: line.name, saleUnit: line.saleUnit, unitPriceMinor: line.unitPriceMinor };
+          const base = { productId: line.productId, name: line.name, imageUrl: line.imageUrl, saleUnit: line.saleUnit, unitPriceMinor: line.unitPriceMinor };
 
           return (
             <li key={line.productId} className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-2 rounded-2xl border border-line bg-white p-3.5 sm:flex sm:flex-wrap">
-              <div className="min-w-0 sm:min-w-40 sm:flex-1">
-                <p className="font-medium [overflow-wrap:anywhere]">{line.name}</p>
-                <p className="text-sm text-muted">{formatMoney(line.unitPriceMinor)} {line.saleUnit === "piece" ? "l'unité" : line.saleUnit === "kg" ? "le kg" : "le litre"}</p>
+              <div className="flex min-w-0 items-center gap-3 sm:min-w-40 sm:flex-1">
+                {line.imageUrl ? (
+                  <ImageWithFallback src={line.imageUrl} className="h-16 w-16 shrink-0 rounded-xl object-cover sm:h-20 sm:w-20" />
+                ) : (
+                  <span aria-hidden="true" className="grid h-16 w-16 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[#fff0d5] to-[#f3d49b] text-2xl font-extrabold text-[#27613a] sm:h-20 sm:w-20">
+                    {line.name.charAt(0).toUpperCase()}
+                  </span>
+                )}
+                <div className="min-w-0">
+                  <p className="font-medium [overflow-wrap:anywhere]">{line.name}</p>
+                  <p className="text-sm text-muted">{formatMoney(line.unitPriceMinor)} {line.saleUnit === "piece" ? "l'unité" : line.saleUnit === "kg" ? "le kg" : "le litre"}</p>
+                </div>
               </div>
 
               <div className="col-span-2 flex items-center justify-between gap-2 sm:col-span-1 sm:justify-start" role="group" aria-label={`Quantité de ${line.name}`}>

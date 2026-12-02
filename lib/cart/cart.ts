@@ -3,6 +3,8 @@ export type SaleUnit = "piece" | "kg" | "l";
 export type CartLine = {
   productId: number;
   name: string;
+  /** Photo du produit, mémorisée à l'ajout (absente des paniers enregistrés avant cette option). */
+  imageUrl?: string | null;
   saleUnit: SaleUnit;
   /** Prix TTC par unité de vente (pièce, kg ou litre), en plus petite unité monétaire. */
   unitPriceMinor: number;
