@@ -200,7 +200,7 @@ export function CheckoutView() {
                   <option value="">{form.zoneId === null ? "Choisissez d'abord une zone" : slots.length ? "Choisir…" : "Aucun créneau disponible"}</option>
                   {slots.map((s) => (
                     <option key={s.id} value={s.id}>
-                      {slotFormat.format(new Date(s.starts_at))} – {hourFormat.format(new Date(s.ends_at))} ({s.remaining} place{s.remaining > 1 ? "s" : ""})
+                      {slotFormat.format(new Date(s.starts_at))} - {hourFormat.format(new Date(s.ends_at))} ({s.remaining} place{s.remaining > 1 ? "s" : ""})
                     </option>
                   ))}
                 </select>
