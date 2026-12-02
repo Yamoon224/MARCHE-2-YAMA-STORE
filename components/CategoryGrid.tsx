@@ -1,12 +1,21 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 import { groupAisles } from "@/lib/catalog/aisles";
 import type { Category } from "@/lib/catalog/types";
 import { ImageWithFallback } from "./ImageWithFallback";
 import { SectionHead } from "./SectionHead";
 
+/** Rayons affichés d'emblée (multiple de 2, 3 et 4 : la dernière ligne reste pleine quelle que soit la grille). */
+const INITIAL_COUNT = 12;
+
 export function CategoryGrid({ categories }: { categories: Category[] }) {
+  const [expanded, setExpanded] = useState(false);
   const aisles = groupAisles(categories);
   if (aisles.length === 0) return null;
+
+  const visible = expanded ? aisles : aisles.slice(0, INITIAL_COUNT);
 
   return (
     <section id="categories" className="mx-auto mb-8 mt-10 w-[min(1200px,calc(100%-22px))] sm:mt-[54px] sm:w-[min(1200px,calc(100%-44px))]" aria-labelledby="categories-titre">
@@ -18,7 +27,7 @@ export function CategoryGrid({ categories }: { categories: Category[] }) {
         linkLabel="Voir les produits →"
       />
       <ul className="grid grid-cols-2 gap-2.5 min-[420px]:grid-cols-3 sm:grid-cols-4 sm:gap-[15px]">
-        {aisles.map(({ category: c, children }) => (
+        {visible.map(({ category: c, children }) => (
           <li key={c.slug}>
             <Link
               href={`/aisles/${c.slug}`}
@@ -42,6 +51,18 @@ export function CategoryGrid({ categories }: { categories: Category[] }) {
           </li>
         ))}
       </ul>
+      {aisles.length > INITIAL_COUNT && (
+        <div className="mt-5 text-center">
+          <button
+            type="button"
+            onClick={() => setExpanded((v) => !v)}
+            aria-expanded={expanded}
+            className="rounded-full border border-[#b9dfc3] bg-white px-6 py-2.5 text-sm font-semibold text-[#0b6b2c] transition hover:bg-[#f0f8f2]"
+          >
+            {expanded ? "Voir moins" : `Voir plus (${aisles.length - INITIAL_COUNT})`}
+          </button>
+        </div>
+      )}
     </section>
   );
 }
