@@ -69,8 +69,8 @@ export function CartView() {
                 </button>
               </div>
 
-              <p className="text-right font-semibold sm:w-28">{formatMoney(lineTotalMinor(line))}</p>
-              <button type="button" onClick={() => remove(line.productId)} className="col-span-2 min-h-11 justify-self-end rounded-full px-3 text-sm text-brand-red hover:underline sm:col-span-1">
+              <p className="col-start-2 row-start-3 text-right font-semibold sm:w-28">{formatMoney(lineTotalMinor(line))}</p>
+              <button type="button" onClick={() => remove(line.productId)} className="col-start-1 row-start-3 min-h-11 justify-self-start rounded-full px-0 text-sm text-brand-red hover:underline sm:px-3">
                 Retirer
               </button>
             </li>
