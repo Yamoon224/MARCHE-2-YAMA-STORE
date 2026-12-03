@@ -34,11 +34,11 @@ export function CategoryGrid({ categories }: { categories: Category[] }) {
               className="block overflow-hidden rounded-[15px] border border-line bg-white pb-2.5 text-center shadow-[0_4px_14px_#1a30100a] transition hover:-translate-y-1.5 hover:border-[#b9dfc3] hover:shadow-soft sm:rounded-[19px] sm:pb-[13px]"
             >
               {c.imageUrl ? (
-                <ImageWithFallback src={c.imageUrl} className="mb-2.5 h-[83px] w-full sm:h-[110px]" />
+                <ImageWithFallback src={c.imageUrl} className="mb-2.5 h-[120px] w-full sm:h-[160px]" />
               ) : (
                 <span
                   aria-hidden="true"
-                  className="mb-2.5 grid h-[83px] w-full place-items-center bg-gradient-to-br from-[#fff0d5] to-[#f3d49b] text-4xl sm:h-[110px]"
+                  className="mb-2.5 grid h-[120px] w-full place-items-center bg-gradient-to-br from-[#fff0d5] to-[#f3d49b] text-4xl sm:h-[160px]"
                 >
                   {c.icon ?? "🛒"}
                 </span>
