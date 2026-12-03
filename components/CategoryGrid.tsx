@@ -31,21 +31,21 @@ export function CategoryGrid({ categories }: { categories: Category[] }) {
           <li key={c.slug}>
             <Link
               href={`/aisles/${c.slug}`}
-              className="block rounded-[15px] border border-line bg-white px-1.5 pb-2.5 pt-2 text-center shadow-[0_4px_14px_#1a30100a] transition hover:-translate-y-1.5 hover:border-[#b9dfc3] hover:shadow-soft sm:rounded-[19px] sm:px-[9px] sm:pb-[13px] sm:pt-2.5"
+              className="block overflow-hidden rounded-[15px] border border-line bg-white pb-2.5 text-center shadow-[0_4px_14px_#1a30100a] transition hover:-translate-y-1.5 hover:border-[#b9dfc3] hover:shadow-soft sm:rounded-[19px] sm:pb-[13px]"
             >
               {c.imageUrl ? (
-                <ImageWithFallback src={c.imageUrl} className="mb-2.5 h-[83px] w-full rounded-[10px] sm:h-[110px] sm:rounded-[13px]" />
+                <ImageWithFallback src={c.imageUrl} className="mb-2.5 h-[83px] w-full sm:h-[110px]" />
               ) : (
                 <span
                   aria-hidden="true"
-                  className="mb-2.5 grid h-[83px] w-full place-items-center rounded-[10px] bg-gradient-to-br from-[#fff0d5] to-[#f3d49b] text-4xl sm:h-[110px] sm:rounded-[13px]"
+                  className="mb-2.5 grid h-[83px] w-full place-items-center bg-gradient-to-br from-[#fff0d5] to-[#f3d49b] text-4xl sm:h-[110px]"
                 >
                   {c.icon ?? "🛒"}
                 </span>
               )}
-              <b className="block text-xs leading-tight sm:text-[13px]">{c.name}</b>
+              <b className="block px-1.5 text-xs leading-tight sm:px-[9px] sm:text-[13px]">{c.name}</b>
               {children.length > 0 && (
-                <span className="mt-1 line-clamp-2 block text-[10px] leading-snug text-muted sm:text-[11px]">{children.map((k) => k.name).join(" · ")}</span>
+                <span className="mt-1 line-clamp-2 block px-1.5 text-[10px] leading-snug text-muted sm:px-[9px] sm:text-[11px]">{children.map((k) => k.name).join(" · ")}</span>
               )}
             </Link>
           </li>
