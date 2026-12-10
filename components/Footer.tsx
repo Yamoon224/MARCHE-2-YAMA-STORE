@@ -61,6 +61,7 @@ export function Footer() {
       </div>
       <p className="mx-auto mt-6 flex w-[min(1200px,calc(100%-28px))] flex-wrap justify-between gap-2 border-t border-white/20 pt-4 text-xs text-[#9eb0a1]">
         <span>© 2026 Marché de Yama. Tous droits réservés.</span>
+        <Link href="/confidentialite" className="hover:text-white hover:underline">Politique de confidentialité</Link>
         <span>Les saveurs de chez nous, près de chez vous.</span>
       </p>
     </footer>
