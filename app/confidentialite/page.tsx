@@ -65,7 +65,8 @@ export default function PrivacyPage() {
         <p>
           Vous pouvez demander l&apos;accès à vos données, leur rectification, leur effacement, la limitation ou l&apos;opposition à leur traitement,
           ainsi que leur portabilité. Pour exercer ces droits, ou demander la suppression de votre compte, écrivez-nous à{" "}
-          <a href={`mailto:${CONTACT_EMAIL}`} className="underline">{CONTACT_EMAIL}</a>, ou contactez-nous par téléphone ou par courrier. Vous pouvez également introduire une réclamation auprès de la CNIL
+          <a href={`mailto:${CONTACT_EMAIL}`} className="underline">{CONTACT_EMAIL}</a>, ou contactez-nous par téléphone ou par courrier. Pour supprimer votre compte,
+          utilisez la page <a href="/suppression-compte" className="underline">Supprimer mon compte</a>. Vous pouvez également introduire une réclamation auprès de la CNIL
           (<a href="https://www.cnil.fr" className="underline" rel="noopener noreferrer">cnil.fr</a>).
         </p>
       </Section>
