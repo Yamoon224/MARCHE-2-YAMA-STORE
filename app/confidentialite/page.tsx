@@ -5,7 +5,8 @@ export const metadata = {
   description: "Comment Marché de Yama collecte, utilise et protège vos données personnelles.",
 };
 
-const UPDATED = "10 décembre 2026";
+const CONTACT_EMAIL = "sako_idrissa@yahoo.fr";
+const UPDATED ="10 décembre 2026";
 
 export default function PrivacyPage() {
   return (
@@ -20,7 +21,8 @@ export default function PrivacyPage() {
       <Section title="1. Responsable du traitement">
         <p>
           {SHOP.name}, {SHOP.address}.<br />
-          Téléphone : <a href={`tel:${SHOP.phone.replace(/[^+\d]/g, "")}`} className="font-bold underline">{SHOP.phone}</a>
+          Téléphone : <a href={`tel:${SHOP.phone.replace(/[^+\d]/g, "")}`} className="font-bold underline">{SHOP.phone}</a><br />
+          E-mail : <a href={`mailto:${CONTACT_EMAIL}`} className="font-bold underline">{CONTACT_EMAIL}</a>
         </p>
       </Section>
 
@@ -62,8 +64,8 @@ export default function PrivacyPage() {
       <Section title="6. Vos droits">
         <p>
           Vous pouvez demander l&apos;accès à vos données, leur rectification, leur effacement, la limitation ou l&apos;opposition à leur traitement,
-          ainsi que leur portabilité. Pour exercer ces droits, ou demander la suppression de votre compte, contactez-nous par téléphone ou
-          par courrier aux coordonnées ci-dessus. Vous pouvez également introduire une réclamation auprès de la CNIL
+          ainsi que leur portabilité. Pour exercer ces droits, ou demander la suppression de votre compte, écrivez-nous à{" "}
+          <a href={`mailto:${CONTACT_EMAIL}`} className="underline">{CONTACT_EMAIL}</a>, ou contactez-nous par téléphone ou par courrier. Vous pouvez également introduire une réclamation auprès de la CNIL
           (<a href="https://www.cnil.fr" className="underline" rel="noopener noreferrer">cnil.fr</a>).
         </p>
       </Section>
