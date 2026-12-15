@@ -19,6 +19,8 @@ export function Footer() {
             <li><Link href="/aisles" className="block py-2.5 hover:text-white">Tous les produits</Link></li>
             <li><Link href="/cart" className="block py-2.5 hover:text-white">Mon panier</Link></li>
             <li><Link href="/tracking" className="block py-2.5 hover:text-white">Suivre ma commande</Link></li>
+            <li><Link href="/a-propos" className="block py-2.5 hover:text-white">À propos</Link></li>
+            <li><Link href="/contact" className="block py-2.5 hover:text-white">Contact et FAQ</Link></li>
           </ul>
         </nav>
         <nav aria-label="Mon compte">
