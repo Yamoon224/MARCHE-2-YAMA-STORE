@@ -2,11 +2,12 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { CategoryGrid } from "@/components/CategoryGrid";
 import { DeliveryBanner } from "@/components/DeliveryBanner";
+import { CountryShowcase } from "@/components/CountryShowcase";
 import { Hero } from "@/components/Hero";
 import { ProductList } from "@/components/ProductList";
 import { ProductRail } from "@/components/ProductRail";
 import { RecipeSection } from "@/components/RecipeSection";
-import { fetchBanners, fetchCategories, fetchDeliveryZones, fetchRecipes } from "@/lib/api/content";
+import { fetchBanners, fetchCategories, fetchCountries, fetchDeliveryZones, fetchRecipes } from "@/lib/api/content";
 import { fetchProducts } from "@/lib/api/products";
 
 // Tout le contenu vient de l'API. Chaque section se charge en flux et disparaît si l'API ne répond pas :
@@ -19,6 +20,9 @@ export default function Home() {
       </Suspense>
       <Suspense>
         <LiveCategories />
+      </Suspense>
+      <Suspense>
+        <LiveCountries />
       </Suspense>
       <Suspense>
         <LiveRecipes />
@@ -117,4 +121,15 @@ async function LiveHomeCategories() {
       ))}
     </>
   );
+}
+
+/** Spécialités par pays : un onglet par pays, avec ses produits. */
+async function LiveCountries() {
+  await connection();
+  const countries = (await fetchCountries()) ?? [];
+  const entries = await Promise.all(
+    countries.map(async (country) => ({ country, products: (await fetchProducts({ country: country.slug, perPage: 12 })) ?? [] })),
+  );
+
+  return <CountryShowcase entries={entries.filter((e) => e.products.length > 0)} />;
 }

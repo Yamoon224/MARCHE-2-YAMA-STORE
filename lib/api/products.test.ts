@@ -14,7 +14,7 @@ describe("fetchProducts", () => {
     const client = clientWith(async () => Response.json({ data: [apiProduct] }));
 
     expect(await fetchProducts(undefined, client)).toEqual([
-      { id: 7, slug: "tomates", name: "Tomates", imageUrl: null, images: [], description: null, categoryId: 1, priceMinor: 900, oldPriceMinor: undefined, unit: "le kg", saleUnit: "kg", variantLabel: null },
+      { id: 7, slug: "tomates", name: "Tomates", imageUrl: null, images: [], description: null, categoryId: 1, priceMinor: 900, oldPriceMinor: undefined, unit: "le kg", saleUnit: "kg", variantLabel: null, countryId: null },
     ]);
   });
 

@@ -7,7 +7,7 @@ import { AddToCartButton } from "@/components/cart/AddToCartButton";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductGallery } from "@/components/ProductGallery";
 import { VariantPicker } from "@/components/VariantPicker";
-import { fetchCategories } from "@/lib/api/content";
+import { fetchCategories, fetchCountries } from "@/lib/api/content";
 import { fetchProduct, fetchRelatedProducts } from "@/lib/api/products";
 import { formatMoney } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo";
@@ -57,10 +57,11 @@ export default function ProductPage({ params }: { params: Params }) {
 async function Detail({ params }: { params: Params }) {
   await connection();
   const { slug } = await params;
-  const [product, categories, related] = await Promise.all([fetchProduct(slug), fetchCategories(), fetchRelatedProducts(slug)]);
+  const [product, categories, related, countries] = await Promise.all([fetchProduct(slug), fetchCategories(), fetchRelatedProducts(slug), fetchCountries()]);
 
   if (!product) notFound();
 
+  const country = product.countryId ? countries?.find((c) => c.id === product.countryId) : undefined;
   const category = categories?.find((c) => c.id === product.categoryId);
   const promo = product.oldPriceMinor && product.oldPriceMinor > product.priceMinor;
 
@@ -102,6 +103,11 @@ async function Detail({ params }: { params: Params }) {
         <ProductGallery images={galleryOf(product)} name={product.name} />
         <div className="flex flex-col items-start gap-3">
           <h1 className="text-[clamp(28px,3.4vw,40px)] font-extrabold">{product.name}</h1>
+          {country && (
+            <Link href={`/aisles?country=${country.slug}`} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#f4ecd9] px-3.5 text-sm font-bold hover:bg-[#ecdfc0]">
+              Spécialité : {country.name}
+            </Link>
+          )}
           <p className="font-display text-[28px] font-extrabold text-brand-red sm:text-3xl">
             {formatMoney(product.priceMinor)} <span className="text-base font-normal text-muted">{product.unit}</span>
             {promo && <s className="ml-3 text-lg font-normal text-muted">{formatMoney(product.oldPriceMinor!)}</s>}

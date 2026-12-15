@@ -17,6 +17,7 @@ export type Product = {
   soldOut?: boolean;
   /** Nom du format de ce produit (ex. « Gros 500g pour 2 personnes »). */
   variantLabel?: string | null;
+  countryId?: number | null;
   /** Formats disponibles du même article (fiche produit), cette fiche comprise. */
   variants?: ProductVariant[];
 };
@@ -35,6 +36,19 @@ export type Category = {
   showOnHome: boolean;
   homeTitle?: string | null;
   homeSubtitle?: string | null;
+};
+
+/** Pays des « spécialités par pays » (accueil). */
+export type Country = {
+  id: number;
+  slug: string;
+  name: string;
+  flagUrl?: string | null;
+  eyebrow?: string | null;
+  title?: string | null;
+  subtitle?: string | null;
+  /** Produits en vente de ce pays. */
+  productsCount: number;
 };
 
 export type Banner = { id: number; title: string; eyebrow?: string | null; text?: string | null; ctaLabel: string; ctaUrl: string; imageUrl?: string | null };

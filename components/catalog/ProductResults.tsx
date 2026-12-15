@@ -1,22 +1,24 @@
 import { ProductCard } from "@/components/ProductCard";
-import { fetchCategories } from "@/lib/api/content";
+import { fetchCategories, fetchCountries } from "@/lib/api/content";
 import { fetchProductPage } from "@/lib/api/products";
 import { groupAisles } from "@/lib/catalog/aisles";
 import { AisleNav } from "./AisleNav";
 import { Pagination } from "./Pagination";
 
 /** Liste de produits d'un rayon et/ou d'une recherche, lue dans l'API (aucune donnée de remplacement). */
-export async function ProductResults({ term, categorySlug, page = 1 }: { term: string; categorySlug?: string; page?: number }) {
-  const [result, categories] = await Promise.all([
-    fetchProductPage({ q: term || undefined, category: categorySlug, page, perPage: PER_PAGE }),
+export async function ProductResults({ term, categorySlug, countrySlug, page = 1 }: { term: string; categorySlug?: string; countrySlug?: string; page?: number }) {
+  const [result, categories, countries] = await Promise.all([
+    fetchProductPage({ q: term || undefined, category: categorySlug, country: countrySlug, page, perPage: PER_PAGE }),
     fetchCategories(),
+    countrySlug ? fetchCountries() : Promise.resolve(null),
   ]);
   const products = result?.products ?? null;
 
   const category = categorySlug ? categories?.find((c) => c.slug === categorySlug) : undefined;
   // Grand rayon courant (le rayon lui-même, ou le parent de la sous-catégorie affichée) : c'est lui qui se déplie.
   const aisle = category?.parentId ? categories?.find((c) => c.id === category.parentId) : category;
-  const title = term ? `Résultats pour « ${term} »` : (category?.name ?? "Tous nos produits");
+  const country = countrySlug ? countries?.find((c) => c.slug === countrySlug) : undefined;
+  const title = term ? `Résultats pour « ${term} »` : (country ? `Spécialités : ${country.name}` : (category?.name ?? "Tous nos produits"));
 
   return (
     <>
@@ -58,7 +60,7 @@ export async function ProductResults({ term, categorySlug, page = 1 }: { term: s
           page={result.page}
           lastPage={result.lastPage}
           basePath={categorySlug ? `/aisles/${categorySlug}` : "/aisles"}
-          params={term ? { q: term } : {}}
+          params={{ ...(term ? { q: term } : {}), ...(countrySlug ? { country: countrySlug } : {}) }}
         />
       )}
       </div>

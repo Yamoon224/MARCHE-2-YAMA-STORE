@@ -32,6 +32,7 @@ function toProduct(p: ApiProduct): Product {
     unit: UNIT_LABEL[p.sale_unit],
     saleUnit: p.sale_unit,
     variantLabel: p.variant_label ?? null,
+    countryId: p.country_id ?? null,
     variants: p.variants?.map((v) => ({ slug: v.slug, label: v.label, priceMinor: v.price_minor, unit: UNIT_LABEL[v.sale_unit as ApiProduct["sale_unit"]] ?? "" })),
   };
 }
@@ -43,6 +44,8 @@ export type ProductQuery = {
   categoryId?: number;
   /** Slug du rayon. */
   category?: string;
+  /** Slug du pays (spécialités par pays). */
+  country?: string;
   featured?: boolean;
   promo?: boolean;
   page?: number;
@@ -60,6 +63,7 @@ export async function fetchProductPage(query?: ProductQuery, client: ApiClient =
           q: query?.q,
           category_id: query?.categoryId,
           category: query?.category,
+          country: query?.country,
           featured: query?.featured,
           promo: query?.promo,
           page: query?.page,

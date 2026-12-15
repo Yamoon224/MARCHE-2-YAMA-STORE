@@ -1,4 +1,4 @@
-import type { Banner, Category, Recipe } from "@/lib/catalog/types";
+import type { Banner, Category, Country, Recipe } from "@/lib/catalog/types";
 import { api, type ApiClient } from "./client";
 
 const TIMEOUT_MS = 3000;
@@ -65,6 +65,16 @@ export async function fetchRecipes(client: ApiClient = api): Promise<Recipe[] | 
         productId: i.product_id, name: i.name, saleUnit: i.sale_unit, unitPriceMinor: i.unit_price_minor, quantity: i.quantity,
       })),
     }));
+  } catch {
+    return null;
+  }
+}
+/** Pays ayant des produits en vente (spécialités par pays), ou `null` si l'API est injoignable. */
+export async function fetchCountries(client: ApiClient = api): Promise<Country[] | null> {
+  try {
+    const { data, error } = await client.GET("/api/v1/countries", { ...REQUEST, signal: signal() });
+    if (error || !data) return null;
+    return (data.data ?? []).map((c) => ({ id: c.id, slug: c.slug, name: c.name, flagUrl: c.flag_url, eyebrow: c.eyebrow, title: c.title, subtitle: c.subtitle, productsCount: c.products_count ?? 0 }));
   } catch {
     return null;
   }
