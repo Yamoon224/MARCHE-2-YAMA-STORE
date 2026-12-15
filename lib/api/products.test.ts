@@ -14,7 +14,7 @@ describe("fetchProducts", () => {
     const client = clientWith(async () => Response.json({ data: [apiProduct] }));
 
     expect(await fetchProducts(undefined, client)).toEqual([
-      { id: 7, slug: "tomates", name: "Tomates", imageUrl: null, images: [], description: null, categoryId: 1, priceMinor: 900, oldPriceMinor: undefined, unit: "le kg", saleUnit: "kg" },
+      { id: 7, slug: "tomates", name: "Tomates", imageUrl: null, images: [], description: null, categoryId: 1, priceMinor: 900, oldPriceMinor: undefined, unit: "le kg", saleUnit: "kg", variantLabel: null },
     ]);
   });
 
@@ -131,5 +131,29 @@ describe("fetchProductPage", () => {
 
   it("retourne null si l'API est injoignable", async () => {
     expect(await fetchProductPage(undefined, clientWith(async () => { throw new Error("réseau"); }))).toBeNull();
+  });
+});
+describe("formats d'un produit", () => {
+  it("expose le nom du format et les autres formats disponibles", async () => {
+    const client = clientWith(async () =>
+      Response.json({
+        data: {
+          ...apiProduct,
+          variant_label: "Gros 500g",
+          variants: [
+            { slug: "placali-gros", label: "Gros 500g", price_minor: 500, sale_unit: "piece" },
+            { slug: "placali-boules", label: "3 boules moyennes", price_minor: 450, sale_unit: "piece" },
+          ],
+        },
+      }),
+    );
+
+    const product = await fetchProduct("tomates", client);
+
+    expect(product?.variantLabel).toBe("Gros 500g");
+    expect(product?.variants).toEqual([
+      { slug: "placali-gros", label: "Gros 500g", priceMinor: 500, unit: "la pièce" },
+      { slug: "placali-boules", label: "3 boules moyennes", priceMinor: 450, unit: "la pièce" },
+    ]);
   });
 });

@@ -60,6 +60,15 @@ export function Footer() {
           <p className="text-sm leading-7 text-[#b7c7b9]">
             Carte bancaire Visa ou Mastercard, ou espèces à la livraison et au retrait
           </p>
+          {/* eslint-disable-next-line @next/next/no-img-element -- petit logo statique */}
+          <img
+            src="/brand/paiements.png"
+            alt="Paiement sécurisé par Stripe : Visa, Mastercard ou espèces"
+            width={700}
+            height={76}
+            loading="lazy"
+            className="mt-3 h-auto w-full max-w-[240px] rounded-lg bg-white px-3 py-2.5"
+          />
         </div>
       </div>
       <p className="mx-auto mt-6 flex w-[min(1200px,calc(100%-28px))] flex-wrap justify-between gap-2 border-t border-white/20 pt-4 text-xs text-[#9eb0a1]">

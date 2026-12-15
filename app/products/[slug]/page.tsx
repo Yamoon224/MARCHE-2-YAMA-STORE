@@ -4,9 +4,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { AddToCartButton } from "@/components/cart/AddToCartButton";
+import { ProductCard } from "@/components/ProductCard";
 import { ProductGallery } from "@/components/ProductGallery";
+import { VariantPicker } from "@/components/VariantPicker";
 import { fetchCategories } from "@/lib/api/content";
-import { fetchProduct } from "@/lib/api/products";
+import { fetchProduct, fetchRelatedProducts } from "@/lib/api/products";
 import { formatMoney } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
@@ -55,7 +57,7 @@ export default function ProductPage({ params }: { params: Params }) {
 async function Detail({ params }: { params: Params }) {
   await connection();
   const { slug } = await params;
-  const [product, categories] = await Promise.all([fetchProduct(slug), fetchCategories()]);
+  const [product, categories, related] = await Promise.all([fetchProduct(slug), fetchCategories(), fetchRelatedProducts(slug)]);
 
   if (!product) notFound();
 
@@ -104,7 +106,8 @@ async function Detail({ params }: { params: Params }) {
             {formatMoney(product.priceMinor)} <span className="text-base font-normal text-muted">{product.unit}</span>
             {promo && <s className="ml-3 text-lg font-normal text-muted">{formatMoney(product.oldPriceMinor!)}</s>}
           </p>
-          {product.description && <p className="max-w-[46ch] text-[#444b44]">{product.description}</p>}
+          {product.variants && <VariantPicker variants={product.variants} currentSlug={product.slug} />}
+          {product.description && <p className="max-w-[60ch] whitespace-pre-line text-[#444b44]">{product.description}</p>}
           <div className="w-full sm:max-w-60">
             <AddToCartButton product={product} />
           </div>
@@ -114,6 +117,18 @@ async function Detail({ params }: { params: Params }) {
           </ul>
         </div>
       </section>
+      {related.length > 0 && (
+        <section aria-labelledby="related-title" className="mt-10">
+          <h2 id="related-title" className="mb-4 text-2xl font-extrabold">Souvent achetés ensemble</h2>
+          <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-4">
+            {related.map((p) => (
+              <li key={p.id} className="flex justify-center [&>article]:w-full">
+                <ProductCard product={p} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </>
   );
 }

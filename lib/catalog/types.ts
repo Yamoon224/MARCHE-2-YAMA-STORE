@@ -15,7 +15,13 @@ export type Product = {
   unit: string;
   saleUnit: SaleUnit;
   soldOut?: boolean;
+  /** Nom du format de ce produit (ex. « Gros 500g pour 2 personnes »). */
+  variantLabel?: string | null;
+  /** Formats disponibles du même article (fiche produit), cette fiche comprise. */
+  variants?: ProductVariant[];
 };
+
+export type ProductVariant = { slug: string; label: string; priceMinor: number; unit: string };
 
 export type Category = {
   id: number;

@@ -31,6 +31,8 @@ function toProduct(p: ApiProduct): Product {
     oldPriceMinor: p.compare_at_price_minor ?? undefined,
     unit: UNIT_LABEL[p.sale_unit],
     saleUnit: p.sale_unit,
+    variantLabel: p.variant_label ?? null,
+    variants: p.variants?.map((v) => ({ slug: v.slug, label: v.label, priceMinor: v.price_minor, unit: UNIT_LABEL[v.sale_unit as ApiProduct["sale_unit"]] ?? "" })),
   };
 }
 
@@ -112,3 +114,18 @@ export async function fetchAllProducts(client: ApiClient = api): Promise<Product
 }
 
 const MAX_PAGES = 200;
+
+
+/** Produits associés à une fiche (même rayon), ou `[]` si l'API est injoignable. */
+export async function fetchRelatedProducts(slug: string, client: ApiClient = api): Promise<Product[]> {
+  try {
+    const { data, error } = await client.GET("/api/v1/products/{slug}/related", {
+      params: { path: { slug } },
+      cache: "no-store",
+      signal: AbortSignal.timeout(CATALOG_TIMEOUT_MS),
+    });
+    return error || !data ? [] : data.data.map(toProduct);
+  } catch {
+    return [];
+  }
+}
