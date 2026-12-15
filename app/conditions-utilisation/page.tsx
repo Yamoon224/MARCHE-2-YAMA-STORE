@@ -1,4 +1,4 @@
-import { SHOP } from "@/lib/shop";
+import { LEGAL, SHOP } from "@/lib/shop";
 
 export const metadata = {
   title: "Conditions d'utilisation - Marché de Yama",
@@ -20,9 +20,13 @@ export default function TermsPage() {
 
       <Section title="1. Éditeur">
         <p>
-          {SHOP.name}, {SHOP.address}.<br />
+          {LEGAL.companyName.trim() || SHOP.name}, {LEGAL.registeredAddress.trim() || SHOP.address}.<br />
+          {LEGAL.siret && <>SIRET : {LEGAL.siret}<br /></>}
           Téléphone : <a href={`tel:${SHOP.phone.replace(/[^+\d]/g, "")}`} className="font-bold underline">{SHOP.phone}</a><br />
           E-mail : <a href={`mailto:${CONTACT_EMAIL}`} className="font-bold underline">{CONTACT_EMAIL}</a>
+        </p>
+        <p className="mt-2">
+          Voir aussi nos <a href="/mentions-legales" className="underline">mentions légales</a>.
         </p>
       </Section>
 
@@ -76,9 +80,27 @@ export default function TermsPage() {
 
       <Section title="8. Droit de rétractation">
         <p>
-          Conformément à l&apos;article L221-28 du Code de la consommation, le droit de rétractation ne s&apos;applique pas aux denrées
-          alimentaires susceptibles de se détériorer ou de se périmer rapidement. Vos droits au titre de la garantie légale de conformité
-          restent applicables. Le consommateur peut recourir gratuitement à un médiateur de la consommation en cas de litige non résolu.
+          Conformément aux articles L221-18 et suivants du Code de la consommation, vous disposez d&apos;un délai de 14 jours à compter de
+          la réception de votre commande pour vous rétracter, sans avoir à motiver votre décision. Ce droit s&apos;applique aux produits non
+          alimentaires (par exemple savons, bijoux, balais et articles d&apos;entretien).
+        </p>
+        <p className="mt-2">
+          Il ne s&apos;applique pas, selon l&apos;article L221-28 du même code, aux denrées alimentaires susceptibles de se détériorer ou de
+          se périmer rapidement, ni aux biens descellés qui ne peuvent être renvoyés pour des raisons d&apos;hygiène ou de protection de la
+          santé (par exemple produits cosmétiques ou de soin ouverts).
+        </p>
+        <p className="mt-2">
+          Pour vous rétracter, informez-nous de votre décision de façon dépourvue d&apos;ambiguïté (par e-mail à{" "}
+          <a href={`mailto:${CONTACT_EMAIL}`} className="font-bold underline">{CONTACT_EMAIL}</a>, par téléphone ou en magasin) en
+          indiquant votre numéro de commande. Vous pouvez utiliser le modèle de formulaire de rétractation de l&apos;annexe à l&apos;article
+          R221-1 du Code de la consommation. Renvoyez ou rapportez les produits, non utilisés et dans leur emballage d&apos;origine, au plus
+          tard 14 jours après votre communication. Les frais de retour sont à votre charge. Nous vous remboursons, y compris les frais de
+          livraison standard, au plus tard 14 jours après réception de votre demande, par le même moyen de paiement (nous pouvons différer
+          le remboursement jusqu&apos;à la réception des produits ou une preuve de leur expédition).
+        </p>
+        <p className="mt-2">
+          Vos droits au titre de la garantie légale de conformité restent applicables. Le consommateur peut recourir gratuitement à un
+          médiateur de la consommation en cas de litige non résolu.
         </p>
       </Section>
 

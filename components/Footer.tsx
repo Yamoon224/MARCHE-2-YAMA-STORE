@@ -64,6 +64,7 @@ export function Footer() {
         <span className="flex flex-wrap gap-x-4">
           <Link href="/confidentialite" className="hover:text-white hover:underline">Politique de confidentialité</Link>
           <Link href="/conditions-utilisation" className="hover:text-white hover:underline">Conditions d&apos;utilisation</Link>
+          <Link href="/mentions-legales" className="hover:text-white hover:underline">Mentions légales</Link>
           <Link href="/suppression-compte" className="hover:text-white hover:underline">Supprimer mon compte</Link>
         </span>
         <span>Les saveurs de chez nous, près de chez vous.</span>
