@@ -8,7 +8,7 @@ import { ProductCard } from "@/components/ProductCard";
 import { ProductGallery } from "@/components/ProductGallery";
 import { VariantPicker } from "@/components/VariantPicker";
 import { fetchCategories, fetchCountries } from "@/lib/api/content";
-import { fetchProduct, fetchRelatedProducts } from "@/lib/api/products";
+import { fetchProduct, fetchRelatedProducts, lookupProduct } from "@/lib/api/products";
 import { formatMoney } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
@@ -57,9 +57,18 @@ export default function ProductPage({ params }: { params: Params }) {
 async function Detail({ params }: { params: Params }) {
   await connection();
   const { slug } = await params;
-  const [product, categories, related, countries] = await Promise.all([fetchProduct(slug), fetchCategories(), fetchRelatedProducts(slug), fetchCountries()]);
+  const [lookup, categories, related, countries] = await Promise.all([lookupProduct(slug), fetchCategories(), fetchRelatedProducts(slug), fetchCountries()]);
 
-  if (!product) notFound();
+  if (lookup.status === "missing") notFound();
+  // API injoignable : message d'indisponibilité plutôt qu'une fausse page 404 (qui ferait désindexer la fiche).
+  if (lookup.status === "down") {
+    return (
+      <p role="status" className="rounded-lg border border-line bg-white p-4 text-sm">
+        Cette fiche est momentanément indisponible. Réessayez dans un instant.
+      </p>
+    );
+  }
+  const { product } = lookup;
 
   const country = product.countryId ? countries?.find((c) => c.id === product.countryId) : undefined;
   const category = categories?.find((c) => c.id === product.categoryId);

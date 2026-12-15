@@ -91,34 +91,28 @@ export async function fetchProductPage(query?: ProductQuery, client: ApiClient =
 export async function fetchProducts(query?: ProductQuery, client: ApiClient = api): Promise<Product[] | null> {
   return (await fetchProductPage(query, client))?.products ?? null;
 }
-/** Une fiche produit : `null` si l'API est injoignable ou si le produit n'existe pas (ou plus). */
-export async function fetchProduct(slug: string, client: ApiClient = api): Promise<Product | null> {
+/** Résultat d'une recherche de fiche : le produit, « absent » (404 : à signaler comme tel) ou « indisponible » (API injoignable ou en erreur : ce n'est pas une page inexistante). */
+export type ProductLookup = { status: "found"; product: Product } | { status: "missing" } | { status: "down" };
+
+export async function lookupProduct(slug: string, client: ApiClient = api): Promise<ProductLookup> {
   try {
-    const { data, error } = await client.GET("/api/v1/products/{slug}", {
+    const { data, error, response } = await client.GET("/api/v1/products/{slug}", {
       params: { path: { slug } },
       cache: "no-store",
       signal: AbortSignal.timeout(CATALOG_TIMEOUT_MS),
     });
-    return error || !data?.data ? null : toProduct(data.data);
+    if (response.status === 404) return { status: "missing" };
+    return error || !data?.data ? { status: "down" } : { status: "found", product: toProduct(data.data) };
   } catch {
-    return null;
+    return { status: "down" };
   }
 }
 
-/** Tous les produits publics (parcourt les pages de l'API), pour le sitemap. `[]` si l'API est injoignable. */
-export async function fetchAllProducts(client: ApiClient = api): Promise<Product[]> {
-  const all: Product[] = [];
-  for (let page = 1; page <= MAX_PAGES; page++) {
-    const result = await fetchProductPage({ page, perPage: 50 }, client);
-    if (!result) break;
-    all.push(...result.products);
-    if (page >= result.lastPage) break;
-  }
-  return all;
+/** Une fiche produit : `null` si l'API est injoignable ou si le produit n'existe pas (ou plus). */
+export async function fetchProduct(slug: string, client: ApiClient = api): Promise<Product | null> {
+  const result = await lookupProduct(slug, client);
+  return result.status === "found" ? result.product : null;
 }
-
-const MAX_PAGES = 200;
-
 
 /** Produits associés à une fiche (même rayon), ou `[]` si l'API est injoignable. */
 export async function fetchRelatedProducts(slug: string, client: ApiClient = api): Promise<Product[]> {
@@ -133,3 +127,18 @@ export async function fetchRelatedProducts(slug: string, client: ApiClient = api
     return [];
   }
 }
+
+
+/** Tous les produits publics (parcourt les pages de l'API), pour le sitemap. `[]` si l'API est injoignable. */
+export async function fetchAllProducts(client: ApiClient = api): Promise<Product[]> {
+  const all: Product[] = [];
+  for (let page = 1; page <= MAX_PAGES; page++) {
+    const result = await fetchProductPage({ page, perPage: 50 }, client);
+    if (!result) break;
+    all.push(...result.products);
+    if (page >= result.lastPage) break;
+  }
+  return all;
+}
+
+const MAX_PAGES = 200;
