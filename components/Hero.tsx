@@ -63,11 +63,11 @@ export function Hero({ banners }: { banners: Banner[] }) {
               </div>
             )}
             {i === 0 ? (
-              <h1 className="mb-3.5 mt-4 max-w-[330px] text-[clamp(30px,9vw,37px)] font-extrabold leading-[1.02] tracking-[-1.8px] text-[#154d2b] sm:max-w-[550px] sm:text-[clamp(38px,5vw,62px)] sm:tracking-[-2.5px]">
+              <h1 className="mb-3.5 mt-4 max-w-[330px] text-[clamp(26px,8vw,32px)] font-extrabold leading-[1.02] tracking-[-1.8px] text-[#154d2b] sm:max-w-[550px] sm:text-[clamp(32px,4.2vw,52px)] sm:tracking-[-2.5px]">
                 {s.title}
               </h1>
             ) : (
-              <p className="mb-3.5 mt-4 max-w-[330px] font-display text-[clamp(30px,9vw,37px)] font-extrabold leading-[1.02] tracking-[-1.8px] text-[#154d2b] sm:max-w-[550px] sm:text-[clamp(38px,5vw,62px)] sm:tracking-[-2.5px]">
+              <p className="mb-3.5 mt-4 max-w-[330px] font-display text-[clamp(26px,8vw,32px)] font-extrabold leading-[1.02] tracking-[-1.8px] text-[#154d2b] sm:max-w-[550px] sm:text-[clamp(32px,4.2vw,52px)] sm:tracking-[-2.5px]">
                 {s.title}
               </p>
             )}
