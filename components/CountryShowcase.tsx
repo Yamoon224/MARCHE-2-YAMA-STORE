@@ -5,6 +5,9 @@ import { useRef, useState } from "react";
 import type { Country, Product } from "@/lib/catalog/types";
 import { ProductCard } from "./ProductCard";
 
+/** Pays sélectionné par défaut (le premier de la liste s'il n'est pas disponible). */
+const DEFAULT_COUNTRY = "cote-d-ivoire";
+
 type Entry = { country: Country; products: Product[] };
 
 function Flag({ country, className }: { country: Country; className: string }) {
@@ -18,7 +21,7 @@ function Flag({ country, className }: { country: Country; className: string }) {
 
 /** « Spécialités par pays » : onglets par pays, bandeau du pays et produits à faire défiler. */
 export function CountryShowcase({ entries }: { entries: Entry[] }) {
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(() => Math.max(0, entries.findIndex((e) => e.country.slug === DEFAULT_COUNTRY)));
   const scroller = useRef<HTMLUListElement>(null);
 
   if (entries.length === 0) return null;
