@@ -16,7 +16,7 @@ export function ProductList({ id, title, subtitle, products }: { id: string; tit
             key={p.id}
             className="relative flex min-w-0 items-center gap-3 rounded-2xl border border-line bg-white p-2.5 shadow-[0_4px_14px_#1a301008] transition hover:-translate-y-[3px] hover:shadow-soft"
           >
-            <ImageWithFallback src={p.imageUrl} className="h-[68px] w-[68px] shrink-0 rounded-xl sm:h-[76px] sm:w-[76px]" />
+            <ImageWithFallback src={p.imageUrl} alt={p.name}className="h-[68px] w-[68px] shrink-0 rounded-xl sm:h-[76px] sm:w-[76px]" />
             <div className="flex min-w-0 flex-1 flex-col gap-1">
               <Link href={`/products/${p.slug}`} className="text-[13px] font-bold leading-tight hover:underline after:absolute after:inset-0 after:content-['']">
                 {p.name}

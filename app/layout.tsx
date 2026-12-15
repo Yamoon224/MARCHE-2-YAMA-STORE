@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, Manrope } from "next/font/google";
+import { CookieBanner } from "@/components/CookieBanner";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { CartProvider } from "@/lib/cart/CartProvider";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const dmSans = DM_Sans({
@@ -42,15 +44,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Header />
           <div className="min-w-0 flex-1">{children}</div>
           <Footer />
+          <CookieBanner />
         </CartProvider>
       </body>
     </html>
   );
-}
-
-/** URL publique : variable explicite, sinon domaine de production Vercel, sinon développement local. */
-function siteUrl(): string {
-  if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL;
-  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
-  return "http://localhost:3000";
 }

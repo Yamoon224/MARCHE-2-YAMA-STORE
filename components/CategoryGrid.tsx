@@ -34,7 +34,7 @@ export function CategoryGrid({ categories }: { categories: Category[] }) {
               className="block overflow-hidden rounded-[15px] border border-line bg-white pb-2.5 text-center shadow-[0_4px_14px_#1a30100a] transition hover:-translate-y-1.5 hover:border-[#b9dfc3] hover:shadow-soft sm:rounded-[19px] sm:pb-[13px]"
             >
               {c.imageUrl ? (
-                <ImageWithFallback src={c.imageUrl} className="mb-2.5 h-[120px] w-full sm:h-[160px]" />
+                <ImageWithFallback src={c.imageUrl} alt={c.name}className="mb-2.5 h-[120px] w-full sm:h-[160px]" />
               ) : (
                 <span
                   aria-hidden="true"

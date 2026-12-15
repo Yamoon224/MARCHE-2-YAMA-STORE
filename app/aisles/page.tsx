@@ -1,8 +1,9 @@
+import { pageMetadata } from "@/lib/seo";
 import { Suspense } from "react";
 import { ProductResults } from "@/components/catalog/ProductResults";
 import { toPage } from "@/lib/catalog/pagination";
 
-export const metadata = { title: "Nos rayons - Marché de Yama" };
+export const metadata = pageMetadata("Nos rayons - Marché de Yama", "Tous les produits de Marché de Yama : épicerie africaine, épices, boissons et produits frais livrés à Paris et en Île-de-France.", "/aisles");
 
 type SearchParams = Promise<{ q?: string | string[]; page?: string | string[] }>;
 

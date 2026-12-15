@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 /** Image de l'API ; si elle manque ou ne charge pas, visuel de marque de la maquette (jamais d'emplacement cassé). */
-export function ImageWithFallback({ src, className = "" }: { src?: string | null; className?: string }) {
+export function ImageWithFallback({ src, alt = "", className = "" }: { src?: string | null; alt?: string; className?: string }) {
   const [failed, setFailed] = useState(false);
 
   if (!src || failed) {
@@ -19,6 +19,6 @@ export function ImageWithFallback({ src, className = "" }: { src?: string | null
 
   return (
     // eslint-disable-next-line @next/next/no-img-element -- images de l'API, domaines inconnus à la compilation
-    <img src={src} alt="" loading="lazy" onError={() => setFailed(true)} className={`block bg-[#f4f0e8] object-cover ${className}`} />
+    <img src={src} alt={alt} loading="lazy" onError={() => setFailed(true)} className={`block bg-[#f4f0e8] object-cover ${className}`} />
   );
 }

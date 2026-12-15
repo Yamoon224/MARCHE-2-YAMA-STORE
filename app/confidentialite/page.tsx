@@ -1,9 +1,7 @@
+import { pageMetadata } from "@/lib/seo";
 import { SHOP } from "@/lib/shop";
 
-export const metadata = {
-  title: "Politique de confidentialité - Marché de Yama",
-  description: "Comment Marché de Yama collecte, utilise et protège vos données personnelles.",
-};
+export const metadata = pageMetadata("Politique de confidentialité - Marché de Yama", "Comment Marché de Yama collecte, utilise et protège vos données personnelles.", "/confidentialite");
 
 const CONTACT_EMAIL = "sako_idrissa@yahoo.fr";
 const UPDATED ="10 décembre 2026";

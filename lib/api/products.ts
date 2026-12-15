@@ -98,3 +98,17 @@ export async function fetchProduct(slug: string, client: ApiClient = api): Promi
     return null;
   }
 }
+
+/** Tous les produits publics (parcourt les pages de l'API), pour le sitemap. `[]` si l'API est injoignable. */
+export async function fetchAllProducts(client: ApiClient = api): Promise<Product[]> {
+  const all: Product[] = [];
+  for (let page = 1; page <= MAX_PAGES; page++) {
+    const result = await fetchProductPage({ page, perPage: 50 }, client);
+    if (!result) break;
+    all.push(...result.products);
+    if (page >= result.lastPage) break;
+  }
+  return all;
+}
+
+const MAX_PAGES = 200;

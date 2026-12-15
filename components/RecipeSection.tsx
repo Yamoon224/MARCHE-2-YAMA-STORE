@@ -19,7 +19,7 @@ export function RecipeSection({ recipes }: { recipes: Recipe[] }) {
         {recipes.map((r) => (
           <li key={r.slug} className="flex min-w-0 flex-col rounded-[15px] bg-white p-[7px] text-foreground sm:rounded-[18px] sm:p-[9px]">
             {r.imageUrl ? (
-              <ImageWithFallback src={r.imageUrl} className="h-[120px] w-full rounded-[10px] sm:h-[145px] sm:rounded-[13px]" />
+              <ImageWithFallback src={r.imageUrl} alt={r.name}className="h-[120px] w-full rounded-[10px] sm:h-[145px] sm:rounded-[13px]" />
             ) : (
               <span aria-hidden="true" className="grid h-[120px] w-full place-items-center rounded-[10px] bg-gradient-to-br from-[#fff0d5] to-[#f3d49b] text-6xl sm:h-[145px] sm:rounded-[13px]">
                 {r.icon ?? "🍲"}

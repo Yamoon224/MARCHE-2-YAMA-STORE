@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SHOP } from "@/lib/shop";
+import { CookiePreferencesButton } from "./CookieBanner";
 
 export function Footer() {
   return (
@@ -66,7 +67,8 @@ export function Footer() {
         <span className="flex flex-wrap gap-x-4">
           <Link href="/confidentialite" className="hover:text-white hover:underline">Politique de confidentialité</Link>
           <Link href="/conditions-utilisation" className="hover:text-white hover:underline">Conditions d&apos;utilisation</Link>
-          <Link href="/cgv" className="hover:text-white hover:underline">CGV</Link>
+          <CookiePreferencesButton className="hover:text-white hover:underline" />
+          <Link href="/cgv"className="hover:text-white hover:underline">CGV</Link>
           <Link href="/mentions-legales" className="hover:text-white hover:underline">Mentions légales</Link>
           <Link href="/suppression-compte" className="hover:text-white hover:underline">Supprimer mon compte</Link>
         </span>

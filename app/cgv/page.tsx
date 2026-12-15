@@ -1,9 +1,7 @@
+import { pageMetadata } from "@/lib/seo";
 import { LEGAL, SHOP } from "@/lib/shop";
 
-export const metadata = {
-  title: "Conditions générales de vente - Marché de Yama",
-  description: "Conditions générales de vente de Marché de Yama : commande, paiement, livraison, rétractation et garanties.",
-};
+export const metadata = pageMetadata("Conditions générales de vente - Marché de Yama", "Conditions générales de vente de Marché de Yama : commande, paiement, livraison, rétractation et garanties.", "/cgv");
 
 const UPDATED = "15 décembre 2026";
 

@@ -1,9 +1,7 @@
+import { pageMetadata } from "@/lib/seo";
 import { LEGAL, SHOP } from "@/lib/shop";
 
-export const metadata = {
-  title: "Conditions d'utilisation - Marché de Yama",
-  description: "Conditions d'utilisation du site et de l'application Marché de Yama.",
-};
+export const metadata = pageMetadata("Conditions d'utilisation - Marché de Yama", "Conditions d'utilisation du site et de l'application Marché de Yama.", "/conditions-utilisation");
 
 const UPDATED = "15 décembre 2026";
 

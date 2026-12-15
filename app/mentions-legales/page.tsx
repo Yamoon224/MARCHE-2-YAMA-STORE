@@ -1,9 +1,7 @@
+import { pageMetadata } from "@/lib/seo";
 import { LEGAL, SHOP } from "@/lib/shop";
 
-export const metadata = {
-  title: "Mentions légales - Marché de Yama",
-  description: "Mentions légales du site marche2yama.com : enseigne, SIRET, boutique, contact et hébergeur.",
-};
+export const metadata = pageMetadata("Mentions légales - Marché de Yama", "Mentions légales du site marche2yama.com : enseigne, SIRET, boutique, contact et hébergeur.", "/mentions-legales");
 
 const UPDATED = "15 décembre 2026";
 

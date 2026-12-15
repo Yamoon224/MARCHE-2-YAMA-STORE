@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { connection } from "next/server";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -7,16 +8,45 @@ import { ProductGallery } from "@/components/ProductGallery";
 import { fetchCategories } from "@/lib/api/content";
 import { fetchProduct } from "@/lib/api/products";
 import { formatMoney } from "@/lib/format";
-
-export const metadata = { title: "Produit - Marché de Yama" };
+import { pageMetadata } from "@/lib/seo";
+import { siteUrl } from "@/lib/site";
 
 type Params = Promise<{ slug: string }>;
+
+/** Titre, description et image de partage propres à chaque fiche (lus dans l'API). */
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const { slug } = await params;
+  const product = await fetchProduct(slug);
+  if (!product) return { title: "Produit introuvable - Marché de Yama", robots: { index: false } };
+
+  const title = `${product.name} - Marché de Yama`;
+  const description =
+    product.description?.trim() ||
+    `${product.name} à ${formatMoney(product.priceMinor)} ${product.unit}. Livraison à Paris et en Île-de-France ou retrait en boutique à Charenton-le-Pont.`;
+  const image = galleryOf(product)[0];
+  const path = `/products/${product.slug}`;
+
+  return {
+    ...pageMetadata(title, description, path),
+    openGraph: { title, description, url: path, type: "website", ...(image ? { images: [{ url: image, alt: product.name }] } : {}) },
+    twitter: { card: image ? "summary_large_image" : "summary", title, description, ...(image ? { images: [image] } : {}) },
+  };
+}
+
+/** Marqueur : indique que les métadonnées dépendent de données lues à la demande. */
+async function DynamicMarker() {
+  await connection();
+  return null;
+}
 
 export default function ProductPage({ params }: { params: Params }) {
   return (
     <main className="mx-auto w-[min(1200px,calc(100%-28px))] py-5 sm:py-8">
       <Suspense fallback={<p className="text-muted">Chargement du produit…</p>}>
         <Detail params={params} />
+      </Suspense>
+      <Suspense>
+        <DynamicMarker />
       </Suspense>
     </main>
   );
@@ -32,8 +62,31 @@ async function Detail({ params }: { params: Params }) {
   const category = categories?.find((c) => c.id === product.categoryId);
   const promo = product.oldPriceMinor && product.oldPriceMinor > product.priceMinor;
 
+  const images = galleryOf(product);
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    description: product.description || undefined,
+    image: images.length ? images : undefined,
+    sku: String(product.id),
+    category: category?.name,
+    offers: {
+      "@type": "Offer",
+      url: `${siteUrl()}/products/${product.slug}`,
+      priceCurrency: "EUR",
+      price: (product.priceMinor / 100).toFixed(2),
+      availability: product.soldOut ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
+      itemCondition: "https://schema.org/NewCondition",
+    },
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       <nav aria-label="Fil d'Ariane" className="mb-3 text-[13px] leading-6 text-muted sm:mb-4">
         <Link href="/" className="hover:underline">Accueil</Link> ›{" "}
         {category ? (

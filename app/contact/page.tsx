@@ -1,10 +1,8 @@
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { LEGAL, SHOP } from "@/lib/shop";
 
-export const metadata = {
-  title: "Contact et questions fréquentes - Marché de Yama",
-  description: "Contactez Marché de Yama et retrouvez les réponses sur la livraison, le retrait, le paiement et le suivi de commande.",
-};
+export const metadata = pageMetadata("Contact et questions fréquentes - Marché de Yama", "Contactez Marché de Yama et retrouvez les réponses sur la livraison, le retrait, le paiement et le suivi de commande.", "/contact");
 
 const FAQ: { q: string; a: React.ReactNode }[] = [
   {

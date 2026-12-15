@@ -1,11 +1,8 @@
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { SHOP } from "@/lib/shop";
 
-export const metadata = {
-  title: "À propos - Marché de Yama",
-  description:
-    "Marché de Yama, votre épicerie africaine à Paris et en Île-de-France : courses en ligne, livraison à domicile ou retrait gratuit en boutique.",
-};
+export const metadata = pageMetadata("À propos - Marché de Yama", "Marché de Yama, votre épicerie africaine à Paris et en Île-de-France : courses en ligne, livraison à domicile ou retrait gratuit en boutique.", "/a-propos");
 
 export default function AboutPage() {
   return (

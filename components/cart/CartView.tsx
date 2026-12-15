@@ -35,7 +35,7 @@ export function CartView() {
             <li key={line.productId} className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-2 rounded-2xl border border-line bg-white p-3.5 sm:flex sm:flex-wrap">
               <div className="flex min-w-0 items-center gap-3 sm:min-w-40 sm:flex-1">
                 {line.imageUrl ? (
-                  <ImageWithFallback src={line.imageUrl} className="h-16 w-16 shrink-0 rounded-xl object-cover sm:h-20 sm:w-20" />
+                  <ImageWithFallback src={line.imageUrl} alt={line.name}className="h-16 w-16 shrink-0 rounded-xl object-cover sm:h-20 sm:w-20" />
                 ) : (
                   <span aria-hidden="true" className="grid h-16 w-16 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[#fff0d5] to-[#f3d49b] text-2xl font-extrabold text-[#27613a] sm:h-20 sm:w-20">
                     {line.name.charAt(0).toUpperCase()}

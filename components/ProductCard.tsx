@@ -8,7 +8,7 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <article className="flex w-full min-w-0 flex-col overflow-hidden rounded-[15px] border border-[#edf0eb] bg-white p-[7px] text-foreground transition hover:-translate-y-[5px] hover:shadow-[0_12px_25px_#4d00101c] sm:rounded-[18px] sm:p-[9px]">
       <div className="relative">
-        <ImageWithFallback src={product.imageUrl} className="h-[120px] w-full rounded-[10px] sm:h-[145px] sm:rounded-[13px]" />
+        <ImageWithFallback src={product.imageUrl} alt={product.name}className="h-[120px] w-full rounded-[10px] sm:h-[145px] sm:rounded-[13px]" />
         {product.soldOut && (
           <span className="absolute left-2 top-2 rounded-full bg-black px-2.5 py-1 text-[11px] font-extrabold text-white">Épuisé</span>
         )}
