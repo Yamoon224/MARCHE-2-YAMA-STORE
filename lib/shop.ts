@@ -7,32 +7,16 @@ export const SHOP = {
   routeUrl: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent("22 rue de Paris, 94220 Charenton-le-Pont")}`,
 } as const;
 
-/**
- * Informations légales obligatoires (LCEN, art. 6 III). Laisser une valeur vide affiche "[à compléter]"
- * sur le site : à renseigner avant publication, depuis l'extrait Kbis et le contrat d'hébergement.
- */
+/** Informations légales (mentions légales et CGV). */
 export const LEGAL = {
-  /** Raison sociale exacte, telle qu'au Kbis. */
-  companyName: "",
-  /** Forme juridique (SAS, SARL, EI...). */
-  legalForm: "",
-  /** Capital social (sociétés uniquement, ex. "5 000 €"). Laisser vide pour une entreprise individuelle. */
-  shareCapital: "",
-  /** Adresse du siège social, telle qu'au registre (peut différer de la boutique). */
-  registeredAddress: "",
-  siret: "",
-  /** RCS ou RNE (ex. "RCS Créteil"). */
-  registry: "",
-  /** N° de TVA intracommunautaire, si assujetti. */
-  vatNumber: "",
-  /** Nom et prénom du directeur de la publication. */
-  publicationDirector: "",
+  siren: "995 082 427",
+  siret: "995 082 427 00015",
+  site: "marche2yama.com",
+  contactEmail: "contact@marche2yama.com",
+  returnEmail: "retour@marche2yama.com",
   host: {
-    name: "Hostinger International Ltd",
-    /** À confirmer auprès de Hostinger (contrat) avant publication. */
-    address: "61 Lordou Vironos Str., 6023 Larnaca, Chypre",
-    /** Numéro d'immatriculation de l'entité, à confirmer auprès de Hostinger. */
-    registration: "",
-    website: "https://www.hostinger.fr",
+    name: "Hostinger International Limited",
+    address: "61 Lordou Vironos str., 6023 Larnaca, Chypre",
+    email: "compliance@hostinger.com",
   },
 } as const;

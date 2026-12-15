@@ -2,64 +2,54 @@ import { LEGAL, SHOP } from "@/lib/shop";
 
 export const metadata = {
   title: "Mentions légales - Marché de Yama",
-  description: "Mentions légales du site Marché de Yama : éditeur, directeur de la publication et hébergeur.",
+  description: "Mentions légales du site marche2yama.com : enseigne, SIRET, boutique, contact et hébergeur.",
 };
 
-const CONTACT_EMAIL = "sako_idrissa@yahoo.fr";
 const UPDATED = "15 décembre 2026";
-const TODO = "[à compléter]";
-
-const val = (v: string) => (v.trim() ? v : TODO);
 
 export default function LegalNoticePage() {
-  const registeredAddress = LEGAL.registeredAddress.trim() || SHOP.address;
-  const shopDiffers = registeredAddress !== SHOP.address;
-
+  const tel = SHOP.phone.replace(/[^+\d]/g, "");
   return (
     <main className="mx-auto w-[min(820px,calc(100%-28px))] py-8 text-[15px] leading-7 text-[#26332a] sm:py-12">
       <h1 className="font-display text-3xl font-extrabold">Mentions légales</h1>
       <p className="mt-1 text-sm text-[#5d6b60]">Dernière mise à jour : {UPDATED}</p>
 
-      <Section title="Éditeur du site">
+      <Section title="Le site">
         <p>
-          {val(LEGAL.companyName)} (nom commercial : {SHOP.name})<br />
-          Forme juridique : {val(LEGAL.legalForm)}
-          {LEGAL.shareCapital && <> au capital de {LEGAL.shareCapital}</>}
-          <br />
-          Siège social : {registeredAddress}<br />
-          SIRET : {val(LEGAL.siret)}<br />
-          Immatriculation : {val(LEGAL.registry)}<br />
-          {LEGAL.vatNumber && <>N° de TVA intracommunautaire : {LEGAL.vatNumber}<br /></>}
-          Téléphone : <a href={`tel:${SHOP.phone.replace(/[^+\d]/g, "")}`} className="font-bold underline">{SHOP.phone}</a><br />
-          E-mail : <a href={`mailto:${CONTACT_EMAIL}`} className="font-bold underline">{CONTACT_EMAIL}</a>
+          Site : {LEGAL.site}<br />
+          Enseigne : {SHOP.name}<br />
+          SIREN : {LEGAL.siren}<br />
+          SIRET : {LEGAL.siret}
         </p>
-        {shopDiffers && <p className="mt-2">Adresse de la boutique : {SHOP.address}.</p>}
       </Section>
 
-      <Section title="Directeur de la publication">
-        <p>{val(LEGAL.publicationDirector)}</p>
+      <Section title="Boutique et point de retrait">
+        <p>
+          {SHOP.address}, France<br />
+          Téléphone : <a href={`tel:${tel}`} className="font-bold underline">{SHOP.phone}</a><br />
+          Contact : <a href={`mailto:${LEGAL.contactEmail}`} className="font-bold underline">{LEGAL.contactEmail}</a><br />
+          Retours et rétractation : <a href={`mailto:${LEGAL.returnEmail}`} className="font-bold underline">{LEGAL.returnEmail}</a>
+        </p>
       </Section>
 
-      <Section title="Hébergeur">
+      <Section title="Hébergement">
         <p>
           {LEGAL.host.name}<br />
           {LEGAL.host.address}<br />
-          {LEGAL.host.registration && <>N° d&apos;immatriculation : {LEGAL.host.registration}<br /></>}
-          <a href={LEGAL.host.website} target="_blank" rel="noopener noreferrer" className="underline">{LEGAL.host.website}</a>
+          E-mail : <a href={`mailto:${LEGAL.host.email}`} className="underline">{LEGAL.host.email}</a>
         </p>
       </Section>
 
-      <Section title="Propriété intellectuelle">
+      <Section title="Données personnelles">
         <p>
-          Les textes, images, logos et autres contenus du site sont la propriété de {SHOP.name} ou de leurs titulaires respectifs.
-          Toute reproduction sans autorisation est interdite.
+          La politique de confidentialité est accessible à l&apos;adresse suivante :{" "}
+          <a href="/confidentialite" className="underline">https://{LEGAL.site}/confidentialite</a>
         </p>
       </Section>
 
-      <Section title="Données personnelles et conditions de vente">
+      <Section title="Conditions de vente">
         <p>
-          Consultez notre <a href="/confidentialite" className="underline">politique de confidentialité</a> et nos{" "}
-          <a href="/conditions-utilisation" className="underline">conditions d&apos;utilisation et de vente</a>.
+          Les <a href="/cgv" className="underline">conditions générales de vente</a> et le formulaire de rétractation sont disponibles en ligne.
         </p>
       </Section>
     </main>
