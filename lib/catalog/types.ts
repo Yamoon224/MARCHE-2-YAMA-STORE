@@ -60,7 +60,15 @@ export type RecipeIngredient = {
   unitPriceMinor: number;
   /** Unité de base : pièces, grammes ou millilitres. */
   quantity: number;
+  productSlug?: string;
+  imageUrl?: string | null;
+  /** Ingrédient facultatif : décoché par défaut sur la fiche recette. */
+  isOptional?: boolean;
 };
+
+export type RecipeStep = { title: string; text: string; minutes?: number | null };
+
+export type RecipeDifficulty = "facile" | "moyen" | "difficile";
 
 export type Recipe = {
   id: number;
@@ -70,4 +78,14 @@ export type Recipe = {
   imageUrl?: string | null;
   totalMinor: number;
   ingredients: RecipeIngredient[];
+  country?: { slug: string; name: string; flagUrl?: string | null } | null;
+  summary?: string | null;
+  difficulty?: RecipeDifficulty;
+  /** Préparation et cuisson, en minutes. */
+  durationMinutes?: number | null;
+  /** Nombre de personnes pour lequel les quantités sont données. */
+  servings?: number;
+  videoUrl?: string | null;
+  tip?: string | null;
+  steps?: RecipeStep[];
 };
