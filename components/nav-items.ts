@@ -2,9 +2,8 @@
 export const NAV = [
   { href: "/", label: "Accueil" },
   { href: "/#categories", label: "Catégories", section: "categories" },
-  { href: "/#combos", label: "Combos africains", section: "combos" },
-  { href: "/specialites", label: "Nos spécialités" },
-  { href: "/recettes", label: "Nos recettes" },
+  { href: "/specialites", label: "Spécialités", section: "combos" },
+  { href: "/recettes", label: "Recettes" },
   { href: "/aisles", label: "Nos produits" },
   { href: "/#livraison", label: "Retrait en magasin", section: "livraison" },
   { href: "/tracking", label: "Suivre ma commande" },

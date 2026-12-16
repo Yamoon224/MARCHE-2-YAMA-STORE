@@ -56,6 +56,7 @@ export function MainNav() {
   }, [pathname]);
 
   const isActive = (item: (typeof NAV)[number]) => {
+    if (item.href === "/specialites" && pathname.startsWith("/specialites")) return true;
     if (item.section) return pathname === "/" && activeSection === item.section;
     if (item.href === "/") return pathname === "/" && activeSection === null;
     return pathname.startsWith(item.href);

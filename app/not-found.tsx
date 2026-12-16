@@ -5,7 +5,8 @@ export const metadata: Metadata = { title: "Page introuvable - Marché de Yama" 
 
 const SHORTCUTS = [
   { href: "/aisles", icon: "🛒", title: "Nos produits", text: "Épices, produits frais, boissons et plus." },
-  { href: "/recettes", icon: "🍲", title: "Nos recettes", text: "Les plats du pays, avec leurs ingrédients." },
+  { href: "/specialites", icon: "🍲", title: "Spécialités", text: "Les plats du pays, avec leurs ingrédients." },
+  { href: "/recettes", icon: "📖", title: "Recettes", text: "La préparation, étape par étape." },
   { href: "/tracking", icon: "📦", title: "Suivre ma commande", text: "Voir où en est votre commande." },
   { href: "/contact", icon: "💬", title: "Nous contacter", text: "Une question ? Nous sommes là." },
 ];
@@ -36,7 +37,7 @@ export default function NotFound() {
       </section>
 
       <nav aria-label="Pages utiles" className="mt-6">
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {SHORTCUTS.map((s) => (
             <li key={s.href} className="grid">
               <Link href={s.href} className="group rounded-2xl border border-line bg-white p-4 text-foreground transition hover:-translate-y-1 hover:shadow-soft">

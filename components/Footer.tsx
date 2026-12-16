@@ -16,7 +16,8 @@ export function Footer() {
           <h3 className="mb-2 text-[15px] font-extrabold text-white">La boutique</h3>
           <ul className="grid text-sm text-[#b7c7b9]">
             <li><Link href="/#categories" className="block py-2.5 hover:text-white">Nos catégories</Link></li>
-            <li><Link href="/#combos" className="block py-2.5 hover:text-white">Combos africains</Link></li>
+            <li><Link href="/specialites" className="block py-2.5 hover:text-white">Spécialités</Link></li>
+            <li><Link href="/recettes" className="block py-2.5 hover:text-white">Recettes</Link></li>
             <li><Link href="/aisles" className="block py-2.5 hover:text-white">Tous les produits</Link></li>
             <li><Link href="/cart" className="block py-2.5 hover:text-white">Mon panier</Link></li>
             <li><Link href="/tracking" className="block py-2.5 hover:text-white">Suivre ma commande</Link></li>

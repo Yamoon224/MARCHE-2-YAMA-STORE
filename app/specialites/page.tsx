@@ -7,13 +7,14 @@ import { fetchRecipes } from "@/lib/api/content";
 import { formatMoney } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata("Nos spécialités, le combo en un clic - Marché de Yama", "Chaque spécialité africaine avec tous ses ingrédients, à ajouter au panier en un clic chez Marché de Yama.", "/specialites");
+export const metadata = pageMetadata("Nos spécialités en un clic - Marché de Yama", "Chaque spécialité africaine avec tous ses ingrédients, à ajouter au panier en un clic chez Marché de Yama.", "/specialites");
 
 export default function SpecialitesPage() {
   return (
     <main className="mx-auto w-[min(1200px,calc(100%-28px))] py-8 sm:py-12">
       <h1 className="font-display text-3xl font-extrabold">Nos spécialités</h1>
       <p className="mt-2 text-muted">Choisissez un plat : tous ses ingrédients arrivent dans votre panier en un clic.</p>
+      <Link href="/recettes" className="mt-2 inline-block font-extrabold text-brand-green underline">Voir les recettes pas à pas, par pays →</Link>
       <Suspense fallback={<p className="mt-8 text-muted">Chargement des spécialités…</p>}>
         <Specialities />
       </Suspense>
@@ -26,7 +27,7 @@ async function Specialities() {
   const recipes = await fetchRecipes();
 
   if (recipes === null) return <p role="status" className="mt-8 rounded-lg border border-line bg-white p-4 text-sm">Les spécialités sont momentanément indisponibles. Réessayez dans un instant.</p>;
-  if (recipes.length === 0) return <p className="mt-8 rounded-lg border border-line bg-white p-4 text-sm">Les premiers combos arrivent bientôt.</p>;
+  if (recipes.length === 0) return <p className="mt-8 rounded-lg border border-line bg-white p-4 text-sm">Les premières spécialités arrivent bientôt.</p>;
 
   return (
     <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">

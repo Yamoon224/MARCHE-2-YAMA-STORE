@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const recipe = await fetchRecipe(slug);
   if (!recipe) return { title: "Spécialité - Marché de Yama" };
-  return pageMetadata(`Combo ${recipe.name} - Marché de Yama`, `Tous les ingrédients du plat ${recipe.name}, à ajouter au panier en un clic.`, `/specialites/${slug}`);
+  return pageMetadata(`Spécialité ${recipe.name} - Marché de Yama`, `Tous les ingrédients du plat ${recipe.name}, à ajouter au panier en un clic.`, `/specialites/${slug}`);
 }
 
 /** Marqueur : indique que les métadonnées dépendent de données lues à la demande. */
@@ -58,8 +58,8 @@ async function Detail({ params }: Props) {
           {recipe.summary && <p className="mt-2 text-sm leading-6 text-muted">{recipe.summary}</p>}
           <Link href={`/recettes/${recipe.slug}`} className="mt-3 inline-block font-extrabold text-brand-green underline">Voir la recette et la préparation →</Link>
         </div>
-        <section aria-labelledby="combo-titre">
-          <h2 id="combo-titre" className="mb-3 text-xl font-extrabold">Les ingrédients du combo</h2>
+        <section aria-labelledby="ingredients-titre">
+          <h2 id="ingredients-titre" className="mb-3 text-xl font-extrabold">Les ingrédients</h2>
           <RecipeIngredients recipe={recipe} />
         </section>
       </div>

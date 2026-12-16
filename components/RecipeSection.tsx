@@ -5,7 +5,7 @@ import { RecipeAddButton } from "./cart/RecipeAddButton";
 import { ImageWithFallback } from "./ImageWithFallback";
 import { SectionHead } from "./SectionHead";
 
-/** « Combos africains » : bloc rouge de la maquette, chaque recette se commande d'un clic. */
+/** « Nos spécialités africaines » : bloc rouge de la maquette, chaque recette se commande d'un clic. */
 export function RecipeSection({ recipes }: { recipes: Recipe[] }) {
   if (recipes.length === 0) return null;
 
@@ -15,7 +15,7 @@ export function RecipeSection({ recipes }: { recipes: Recipe[] }) {
       className="mx-auto my-8 w-[min(1200px,calc(100%-22px))] rounded-[20px] bg-gradient-to-br from-[#bd0019] to-[#e51b30] p-[15px] text-white shadow-[0_12px_26px_#c9001b20] sm:my-9 sm:w-[min(1200px,calc(100%-44px))] sm:rounded-[25px] sm:p-[22px]"
       aria-labelledby="combos-titre"
     >
-      <SectionHead id="combos-titre" title="🍲 Nos combos africains" subtitle="Les bons classiques, réunis pour vous." href="/specialites" linkLabel="Voir les spécialités →" onDark />
+      <SectionHead id="combos-titre" title="🍲 Nos spécialités africaines" subtitle="Les bons classiques, réunis pour vous." href="/specialites" linkLabel="Voir les spécialités →" onDark />
       <ul className="grid grid-cols-2 gap-2.5 sm:gap-4 md:grid-cols-4">
         {recipes.map((r) => (
           <li key={r.slug} className="flex min-w-0 flex-col rounded-[15px] bg-white p-[7px] text-foreground sm:rounded-[18px] sm:p-[9px]">
