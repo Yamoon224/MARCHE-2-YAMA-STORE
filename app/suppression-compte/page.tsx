@@ -3,7 +3,7 @@ import { SHOP } from "@/lib/shop";
 
 export const metadata = pageMetadata("Supprimer mon compte - Marché de Yama", "Demandez la suppression de votre compte Marché de Yama et des données associées.", "/suppression-compte");
 
-const CONTACT_EMAIL = "sako_idrissa@yahoo.fr";
+const CONTACT_EMAIL = "contact@marche2yama.com";
 const SUBJECT = "Demande de suppression de compte - Marché de Yama";
 const BODY = [
   "Bonjour,",

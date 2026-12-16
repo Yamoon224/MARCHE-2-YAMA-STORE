@@ -3,7 +3,7 @@ import { LEGAL, SHOP } from "@/lib/shop";
 
 export const metadata = pageMetadata("Politique de confidentialité - Marché de Yama", "Comment Marché de Yama collecte, utilise et protège vos données personnelles.", "/confidentialite");
 
-const CONTACT_EMAIL = "sako_idrissa@yahoo.fr";
+const CONTACT_EMAIL = "contact@marche2yama.com";
 const UPDATED ="10 décembre 2026";
 
 export default function PrivacyPage() {
