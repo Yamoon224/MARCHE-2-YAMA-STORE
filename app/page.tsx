@@ -7,7 +7,7 @@ import { Hero } from "@/components/Hero";
 import { ProductList } from "@/components/ProductList";
 import { ProductRail } from "@/components/ProductRail";
 import { RecipeSection } from "@/components/RecipeSection";
-import { fetchBanners, fetchCategories, fetchCountries, fetchDeliveryZones, fetchRecipes } from "@/lib/api/content";
+import { fetchBanners, fetchCategories, fetchCountries, fetchRecipes } from "@/lib/api/content";
 import { fetchProducts } from "@/lib/api/products";
 
 // Tout le contenu vient de l'API. Chaque section se charge en flux et disparaît si l'API ne répond pas :
@@ -53,7 +53,7 @@ async function LiveHero() {
 
 async function LiveDelivery() {
   await connection();
-  return <DeliveryBanner zones={(await fetchDeliveryZones()) ?? []} />;
+  return <DeliveryBanner />;
 }
 
 async function LiveCategories() {

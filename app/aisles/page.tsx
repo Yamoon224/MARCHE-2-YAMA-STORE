@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { ProductResults } from "@/components/catalog/ProductResults";
 import { toPage } from "@/lib/catalog/pagination";
 
-export const metadata = pageMetadata("Nos rayons - Marché de Yama", "Tous les produits de Marché de Yama : épicerie africaine, épices, boissons et produits frais livrés à Paris et en Île-de-France.", "/aisles");
+export const metadata = pageMetadata("Nos rayons - Marché de Yama", "Tous les produits de Marché de Yama : épicerie africaine, épices, boissons et produits frais à retirer en magasin à Charenton-le-Pont.", "/aisles");
 
 type SearchParams = Promise<{ q?: string | string[]; country?: string | string[]; page?: string | string[] }>;
 

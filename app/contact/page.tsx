@@ -6,8 +6,8 @@ export const metadata = pageMetadata("Contact et questions fréquentes - Marché
 
 const FAQ: { q: string; a: React.ReactNode }[] = [
   {
-    q: "Où livrez-vous et à quel prix ?",
-    a: "Nous livrons à Paris et dans les zones desservies en Île-de-France. Les frais varient selon votre zone de livraison. Le montant applicable est affiché avant la validation de votre commande.",
+    q: "Livrez-vous à domicile ?",
+    a: "Pas encore. La livraison à domicile n'est pas disponible pour le moment : seul le retrait gratuit à notre boutique de Charenton-le-Pont est proposé. Nous annoncerons l'ouverture de la livraison sur le site.",
   },
   {
     q: "Puis-je récupérer ma commande en boutique ?",

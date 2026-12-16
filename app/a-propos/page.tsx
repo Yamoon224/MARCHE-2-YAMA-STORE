@@ -10,8 +10,8 @@ export default function AboutPage() {
       <h1 className="font-display text-3xl font-extrabold">Marché de Yama, votre épicerie africaine à Paris et en Île-de-France</h1>
       <p className="mt-4">
         Retrouvez les ingrédients que vous aimez, de l&apos;attiéké au plantain, en passant par les épices, les boissons et les produits
-        frais. {SHOP.name} vous permet de faire vos courses en ligne et de choisir entre la livraison à domicile et le retrait gratuit en
-        boutique.
+        frais. {SHOP.name} vous permet de faire vos courses en ligne et de retirer gratuitement votre commande en boutique. La livraison
+        à domicile n&apos;est pas encore disponible.
       </p>
       <p className="mt-3">Vous pouvez aussi nous retrouver au {SHOP.address}.</p>
       <Link

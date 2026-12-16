@@ -1,7 +1,7 @@
 import { pageMetadata } from "@/lib/seo";
 import { LEGAL, SHOP } from "@/lib/shop";
 
-export const metadata = pageMetadata("Mentions légales - Marché de Yama", "Mentions légales du site marche2yama.com : enseigne, SIRET, boutique, contact et hébergeur.", "/mentions-legales");
+export const metadata = pageMetadata("Mentions légales - Marché de Yama", "Mentions légales du site marche2yama.com : société, enseigne, SIRET, boutique, contact et hébergeur.", "/mentions-legales");
 
 const UPDATED = "15 décembre 2026";
 
@@ -15,7 +15,8 @@ export default function LegalNoticePage() {
       <Section title="Le site">
         <p>
           Site : {LEGAL.site}<br />
-          Enseigne : {SHOP.name}<br />
+          Société : {LEGAL.company}<br />
+          Enseigne (nom du magasin) : {SHOP.name}<br />
           SIREN : {LEGAL.siren}<br />
           SIRET : {LEGAL.siret}
         </p>

@@ -18,7 +18,7 @@ const manrope = Manrope({
   weight: ["700", "800"],
 });
 
-const DESCRIPTION = "Supermarché en ligne livré à Paris et en Île-de-France : les meilleurs produits, aux meilleurs prix";
+const DESCRIPTION = "Supermarché en ligne, retrait gratuit en magasin à Charenton-le-Pont : les meilleurs produits, aux meilleurs prix";
 
 export const metadata: Metadata = {
   // URL publique du site (obligatoire pour que les images de partage soient en URL absolue).

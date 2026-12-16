@@ -18,8 +18,8 @@ export default function TermsPage() {
 
       <Section title="1. Le service">
         <p>
-          {SHOP.name} est un supermarché en ligne : vous consultez le catalogue, composez un panier et passez commande, avec livraison
-          ou retrait en magasin. Le catalogue peut être consulté sans compte.
+          {SHOP.name} est un supermarché en ligne : vous consultez le catalogue, composez un panier et passez commande, avec retrait en
+          magasin (la livraison à domicile n&apos;est pas encore disponible). Le catalogue peut être consulté sans compte.
         </p>
       </Section>
 

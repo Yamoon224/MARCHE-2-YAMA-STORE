@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const title = `${product.name} - Marché de Yama`;
   const description =
     product.description?.trim() ||
-    `${product.name} à ${formatMoney(product.priceMinor)} ${product.unit}. Livraison à Paris et en Île-de-France ou retrait en boutique à Charenton-le-Pont.`;
+    `${product.name} à ${formatMoney(product.priceMinor)} ${product.unit}. Retrait gratuit en boutique à Charenton-le-Pont.`;
   const image = galleryOf(product)[0];
   const path = `/products/${product.slug}`;
 
@@ -127,8 +127,8 @@ async function Detail({ params }: { params: Params }) {
             <AddToCartButton product={product} />
           </div>
           <ul className="mt-3 grid gap-1.5 text-sm text-muted">
-            <li>🚚 Livraison à Paris et en Île-de-France</li>
-            <li>💳 Carte Visa / Mastercard ou espèces à la réception</li>
+            <li>🏬 Retrait gratuit en magasin (livraison bientôt disponible)</li>
+            <li>💳 Carte Visa / Mastercard ou espèces au retrait</li>
           </ul>
         </div>
       </section>

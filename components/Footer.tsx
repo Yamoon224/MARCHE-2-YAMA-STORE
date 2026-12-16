@@ -58,7 +58,7 @@ export function Footer() {
         <div>
           <h3 className="mb-2 text-[15px] font-extrabold text-white">Paiement</h3>
           <p className="text-sm leading-7 text-[#b7c7b9]">
-            Carte bancaire Visa ou Mastercard, ou espèces à la livraison et au retrait
+            Carte bancaire Visa ou Mastercard, ou espèces au retrait en magasin
           </p>
           {/* eslint-disable-next-line @next/next/no-img-element -- petit logo statique */}
           <img
@@ -72,7 +72,7 @@ export function Footer() {
         </div>
       </div>
       <p className="mx-auto mt-6 flex w-[min(1200px,calc(100%-28px))] flex-wrap justify-between gap-2 border-t border-white/20 pt-4 text-xs text-[#9eb0a1]">
-        <span>© 2026 Marché de Yama. Tous droits réservés.</span>
+        <span>© 2026 Marché de Yama, un magasin de IDS Global Services. Tous droits réservés.</span>
         <span className="flex flex-wrap gap-x-4">
           <Link href="/confidentialite" className="hover:text-white hover:underline">Politique de confidentialité</Link>
           <Link href="/conditions-utilisation" className="hover:text-white hover:underline">Conditions d&apos;utilisation</Link>

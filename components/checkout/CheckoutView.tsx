@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { browserApi } from "@/lib/api/client";
 import { formatQuantity, lineTotalMinor } from "@/lib/cart/cart";
 import { useCart } from "@/lib/cart/CartProvider";
+import { SHOP } from "@/lib/shop";
 import {
   belowMinimum, buildOrderPayload, estimateDeliveryFee, extractApiError, validateForm,
   type CheckoutForm, type GuestContact, type PaymentMethod, type Zone, validateContact,
@@ -174,15 +175,29 @@ export function CheckoutView() {
           <legend className="px-1 font-semibold">1. Réception</legend>
           <div className="mt-2 flex flex-col gap-1 sm:flex-row sm:gap-5">
             {(["pickup", "delivery"] as const).map((value) => (
-              <label key={value} className="flex min-h-11 items-center gap-2">
-                <input type="radio" name="fulfillment" checked={form.fulfillment === value} onChange={() => patch({ fulfillment: value })} />
+              <label key={value} className={`flex min-h-11 items-center gap-2 ${value === "delivery" && !SHOP.deliveryAvailable ? "cursor-not-allowed opacity-60" : ""}`}>
+                <input
+                  type="radio"
+                  name="fulfillment"
+                  checked={form.fulfillment === value}
+                  disabled={value === "delivery" && !SHOP.deliveryAvailable}
+                  onChange={() => patch({ fulfillment: value })}
+                />
                 <span aria-hidden="true" className="text-brand-green">
                   {value === "pickup" ? <StoreIcon /> : <ScooterIcon />}
                 </span>
                 {value === "pickup" ? "Retrait en magasin (gratuit)" : "Livraison à domicile"}
+                {value === "delivery" && !SHOP.deliveryAvailable && (
+                  <span className="rounded-full bg-black/10 px-2 py-0.5 text-xs font-bold">Bientôt disponible</span>
+                )}
               </label>
             ))}
           </div>
+          {!SHOP.deliveryAvailable && (
+            <p role="note" className="mt-1 text-sm text-muted">
+              La livraison à domicile n&apos;est pas encore disponible : seul le retrait gratuit en magasin est proposé ({SHOP.address}).
+            </p>
+          )}
 
           {delivery && (
             <div className="mt-4 grid gap-4 sm:grid-cols-2">

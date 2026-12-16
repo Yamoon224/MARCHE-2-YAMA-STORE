@@ -1,9 +1,9 @@
 import { pageMetadata } from "@/lib/seo";
 import { LEGAL, SHOP } from "@/lib/shop";
 
-export const metadata = pageMetadata("Conditions générales de vente - Marché de Yama", "Conditions générales de vente de Marché de Yama : commande, paiement, livraison, rétractation et garanties.", "/cgv");
+export const metadata = pageMetadata("Conditions générales de vente - Marché de Yama", "Conditions générales de vente de IDS Global Services, exploitant le magasin Marché de Yama : commande, paiement, retrait en magasin, rétractation et garanties.", "/cgv");
 
-const UPDATED = "15 décembre 2026";
+const UPDATED = "16 décembre 2026";
 
 export default function CgvPage() {
   const tel = SHOP.phone.replace(/[^+\d]/g, "");
@@ -15,11 +15,16 @@ export default function CgvPage() {
       <h1 className="font-display text-3xl font-extrabold">Conditions générales de vente</h1>
       <p className="mt-1 text-sm text-[#5d6b60]">Dernière mise à jour : {UPDATED}</p>
 
-      <Section title="1. Champ d'application">
+      <Section title="1. Vendeur et champ d'application">
         <p>
+          Les produits sont vendus par <b>{LEGAL.company}</b> (SIREN {LEGAL.siren}, SIRET {LEGAL.siret}), société qui exploite le site{" "}
+          {LEGAL.site} et le magasin situé au {SHOP.address}. « {SHOP.name} » est le nom du magasin : il désigne l&apos;enseigne, et le
+          vendeur est la société {LEGAL.company}.
+        </p>
+        <p className="mt-2">
           Les présentes conditions générales de vente s&apos;appliquent aux commandes passées par des consommateurs sur {LEGAL.site}, avec
-          livraison à domicile dans une zone desservie ou retrait à la boutique {SHOP.name}. La version applicable est celle communiquée
-          avant la validation de la commande.
+          retrait à la boutique {SHOP.name}. La livraison à domicile n&apos;est pas disponible à ce jour : seul le retrait en magasin est
+          proposé. La version applicable est celle communiquée avant la validation de la commande.
         </p>
       </Section>
 
@@ -29,15 +34,16 @@ export default function CgvPage() {
           limite des stocks disponibles.
         </p>
         <p className="mt-2">
-          Si un article devient indisponible après la commande, {SHOP.name} en informe le client. Tout remplacement nécessite son accord.
+          Si un article devient indisponible après la commande, {LEGAL.company} en informe le client. Tout remplacement nécessite son accord.
           Si l&apos;article indisponible a déjà été payé et qu&apos;aucun remplacement n&apos;est accepté, son montant est remboursé.
         </p>
       </Section>
 
-      <Section title="3. Prix et frais de livraison">
+      <Section title="3. Prix et frais">
         <p>
-          Les prix sont indiqués en euros, toutes taxes comprises. Les frais de livraison, le minimum de commande lorsqu&apos;il s&apos;applique
-          et le montant total à payer sont communiqués avant la validation de la commande.
+          Les prix sont indiqués en euros, toutes taxes comprises. Le retrait en magasin est gratuit. La livraison à domicile n&apos;étant pas
+          disponible à ce jour, aucun frais de livraison n&apos;est facturé. Le montant total à payer est communiqué avant la validation de
+          la commande.
         </p>
       </Section>
 
@@ -48,22 +54,22 @@ export default function CgvPage() {
           confirmation est ensuite envoyée par e-mail.
         </p>
         <p className="mt-2">
-          Le paiement peut être effectué par carte Visa ou Mastercard, ou en espèces à la livraison ou au retrait, selon les options
+          Le paiement peut être effectué par carte Visa ou Mastercard, ou en espèces au retrait en magasin, selon les options
           affichées pour la commande.
         </p>
       </Section>
 
-      <Section title="5. Livraison et retrait">
+      <Section title="5. Retrait en magasin">
         <p>
-          La date ou le délai de livraison applicable est communiqué avant la validation de la commande. Pour une livraison, le client
-          renseigne une adresse complète dans une zone desservie.
+          Seul le retrait en magasin est disponible à ce jour. Les modalités de mise à disposition de la commande sont communiquées dans
+          la confirmation de commande. Le point de retrait est situé au {SHOP.address}.
         </p>
         <p className="mt-2">
-          Pour un retrait en boutique, les modalités de mise à disposition sont communiquées dans la confirmation de commande. Le point de
-          retrait est situé au {SHOP.address}.
+          La livraison à domicile n&apos;est pas encore proposée. Si elle est ouverte ultérieurement, ses conditions (zones desservies, frais
+          et délais) seront communiquées avant la validation de la commande et les présentes conditions seront mises à jour.
         </p>
         <p className="mt-2">
-          En cas de retard, de non-livraison ou de produit manquant, endommagé ou différent de celui commandé, le client peut écrire à{" "}
+          En cas de retard de mise à disposition ou de produit manquant, endommagé ou différent de celui commandé, le client peut écrire à{" "}
           {contact} ou appeler le <a href={`tel:${tel}`} className="font-bold underline">{SHOP.phone}</a>. Le consommateur conserve les
           droits prévus par le Code de la consommation.
         </p>
@@ -71,14 +77,14 @@ export default function CgvPage() {
 
       <Section title="6. Droit de rétractation et retours">
         <p>
-          Pour les produits éligibles achetés en ligne, le client dispose de 14 jours à compter de la réception du bien pour exercer son
-          droit de rétractation, sans justification. Si les biens d&apos;une même commande sont livrés séparément, le délai commence à la
-          réception du dernier bien.
+          Pour les produits éligibles achetés en ligne, le client dispose de 14 jours à compter de la réception du bien (le retrait en magasin) pour exercer son
+          droit de rétractation, sans justification. Si les biens d&apos;une même commande sont retirés séparément, le délai commence au
+          retrait du dernier bien.
         </p>
         <p className="mt-2">
           Ce droit concerne notamment les bijoux ordinaires et les balais. Il ne s&apos;applique pas aux produits susceptibles de se
           détériorer ou de se périmer rapidement. Il ne s&apos;applique pas non plus aux biens scellés que le client a descellés après
-          livraison et qui ne peuvent être renvoyés pour des raisons d&apos;hygiène ou de protection de la santé.
+          le retrait et qui ne peuvent être renvoyés pour des raisons d&apos;hygiène ou de protection de la santé.
         </p>
         <p className="mt-2">
           Le client peut notifier sa rétractation par e-mail à {returns} en utilisant le formulaire ci-dessous ou en adressant une
@@ -90,8 +96,7 @@ export default function CgvPage() {
           instructions de renvoi, le client peut écrire à {returns}.
         </p>
         <p className="mt-2">
-          {SHOP.name} rembourse les sommes dues dans les 14 jours suivant la notification de la rétractation. En cas de rétractation portant
-          sur l&apos;intégralité de la commande, le remboursement comprend les frais de livraison standard. Le remboursement peut être
+          {LEGAL.company} rembourse les sommes dues dans les 14 jours suivant la notification de la rétractation. Le remboursement peut être
           différé jusqu&apos;à la récupération des biens ou jusqu&apos;à la réception d&apos;une preuve de leur expédition, selon le premier de
           ces événements. Il est effectué avec le moyen de paiement initial, sauf accord exprès du client pour un autre moyen sans frais
           supplémentaires.

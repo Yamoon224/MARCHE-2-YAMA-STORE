@@ -83,7 +83,7 @@ export function CartView() {
       <aside className="h-fit rounded-[20px] border border-line bg-white p-5 lg:sticky lg:top-40">
         <h2 className="font-display text-xl font-extrabold">Récapitulatif</h2>
         <p className="mt-3 flex justify-between"><span>Sous-total TTC</span><strong className="text-lg text-brand-red">{formatMoney(subtotalMinor)}</strong></p>
-        <p className="mt-1 text-xs text-muted">Frais de livraison calculés à l&apos;étape suivante, selon votre zone.</p>
+        <p className="mt-1 text-xs text-muted">Retrait gratuit en magasin. La livraison à domicile n&apos;est pas encore disponible.</p>
         <Link href="/checkout" className="mt-4 block rounded-full bg-brand-red py-3.5 text-center font-extrabold text-white transition hover:bg-brand-red-dark">
           Passer la commande
         </Link>

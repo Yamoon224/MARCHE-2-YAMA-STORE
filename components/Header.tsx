@@ -14,7 +14,7 @@ export function Header() {
         <div className="mx-auto flex h-[42px] max-w-[1200px] items-center justify-between gap-3 px-4">
           <strong className="min-w-0 truncate">Marché de Yama - les saveurs de l&apos;Afrique à portée de main.</strong>
           <span className="hidden shrink-0 gap-5 text-sm lg:flex">
-            <span>🚚 Livraison à Paris &amp; en Île-de-France</span>
+            <span>🏬 Retrait gratuit en magasin · livraison bientôt</span>
             <span>✦ Produits sélectionnés</span>
           </span>
         </div>

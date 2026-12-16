@@ -1,5 +1,5 @@
 import { pageMetadata } from "@/lib/seo";
-import { SHOP } from "@/lib/shop";
+import { LEGAL, SHOP } from "@/lib/shop";
 
 export const metadata = pageMetadata("Politique de confidentialité - Marché de Yama", "Comment Marché de Yama collecte, utilise et protège vos données personnelles.", "/confidentialite");
 
@@ -18,7 +18,7 @@ export default function PrivacyPage() {
 
       <Section title="1. Responsable du traitement">
         <p>
-          {SHOP.name}, {SHOP.address}.<br />
+          {LEGAL.company} (magasin {SHOP.name}), {SHOP.address}.<br />
           Téléphone : <a href={`tel:${SHOP.phone.replace(/[^+\d]/g, "")}`} className="font-bold underline">{SHOP.phone}</a><br />
           E-mail : <a href={`mailto:${CONTACT_EMAIL}`} className="font-bold underline">{CONTACT_EMAIL}</a>
         </p>
