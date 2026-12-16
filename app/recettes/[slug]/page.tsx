@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { ImageWithFallback } from "@/components/ImageWithFallback";
 import { RecipeCard } from "@/components/recipes/RecipeCard";
 import { RecipeIngredients } from "@/components/recipes/RecipeIngredients";
@@ -18,7 +19,26 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata(`Recette ${recipe.name} - Marché de Yama`, recipe.summary ?? `La recette ${recipe.name} avec ses ingrédients, à retrouver chez Marché de Yama.`, `/recettes/${slug}`);
 }
 
-export default async function RecipePage({ params }: Props) {
+/** Marqueur : indique que les métadonnées dépendent de données lues à la demande. */
+async function DynamicMarker() {
+  await connection();
+  return null;
+}
+
+export default function RecipePage({ params }: Props) {
+  return (
+    <main className="mx-auto w-[min(860px,calc(100%-28px))] py-6 sm:py-10">
+      <Suspense fallback={<p className="text-muted">Chargement de la recette…</p>}>
+        <Detail params={params} />
+      </Suspense>
+      <Suspense>
+        <DynamicMarker />
+      </Suspense>
+    </main>
+  );
+}
+
+async function Detail({ params }: Props) {
   await connection();
   const { slug } = await params;
   const recipe = await fetchRecipe(slug);
@@ -44,7 +64,7 @@ export default async function RecipePage({ params }: Props) {
   ].filter((s) => s.show);
 
   return (
-    <main className="mx-auto w-[min(860px,calc(100%-28px))] py-6 sm:py-10">
+    <>
       <p className="text-sm"><Link href="/recettes" className="font-bold underline">← Nos recettes</Link></p>
 
       {recipe.imageUrl ? (
@@ -137,6 +157,6 @@ export default async function RecipePage({ params }: Props) {
           </ul>
         </section>
       )}
-    </main>
+    </>
   );
 }

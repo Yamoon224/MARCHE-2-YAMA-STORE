@@ -1,12 +1,28 @@
 import { connection } from "next/server";
 import Link from "next/link";
+import { Suspense } from "react";
 import { RecipeCard } from "@/components/recipes/RecipeCard";
 import { fetchRecipeCatalog } from "@/lib/api/content";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata("Nos recettes africaines par pays - Marché de Yama", "Les recettes populaires d'Afrique, pays par pays : ingrédients, étapes et panier en un clic chez Marché de Yama.", "/recettes");
 
-export default async function RecettesPage({ searchParams }: { searchParams: Promise<{ pays?: string }> }) {
+type SearchParams = Promise<{ pays?: string }>;
+
+// Cache Components : les données sont lues sous Suspense, le titre est rendu immédiatement.
+export default function RecettesPage({ searchParams }: { searchParams: SearchParams }) {
+  return (
+    <main className="mx-auto w-[min(1200px,calc(100%-28px))] py-8 sm:py-12">
+      <h1 className="font-display text-3xl font-extrabold">Idées de recettes africaines</h1>
+      <p className="mt-2 text-muted">Les recettes populaires pays par pays, avec les ingrédients à ajouter au panier en un clic.</p>
+      <Suspense fallback={<p className="mt-8 text-muted">Chargement des recettes…</p>}>
+        <Recipes searchParams={searchParams} />
+      </Suspense>
+    </main>
+  );
+}
+
+async function Recipes({ searchParams }: { searchParams: SearchParams }) {
   await connection();
   const [recipes, { pays }] = await Promise.all([fetchRecipeCatalog(), searchParams]);
 
@@ -24,10 +40,7 @@ export default async function RecettesPage({ searchParams }: { searchParams: Pro
     `inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border-2 px-4 text-sm font-extrabold ${active ? "border-brand-red bg-brand-red text-white" : "border-line bg-white hover:bg-black/5"}`;
 
   return (
-    <main className="mx-auto w-[min(1200px,calc(100%-28px))] py-8 sm:py-12">
-      <h1 className="font-display text-3xl font-extrabold">Idées de recettes africaines</h1>
-      <p className="mt-2 text-muted">Les recettes populaires pays par pays, avec les ingrédients à ajouter au panier en un clic.</p>
-
+    <>
       {recipes === null && <p role="status" className="mt-8 rounded-lg border border-line bg-white p-4 text-sm">Les recettes sont momentanément indisponibles. Réessayez dans un instant.</p>}
       {recipes?.length === 0 && <p className="mt-8 rounded-lg border border-line bg-white p-4 text-sm">Les premières recettes arrivent bientôt.</p>}
 
@@ -52,6 +65,6 @@ export default async function RecettesPage({ searchParams }: { searchParams: Pro
           </ul>
         </section>
       ))}
-    </main>
+    </>
   );
 }
