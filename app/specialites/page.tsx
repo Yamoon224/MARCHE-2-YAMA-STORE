@@ -36,9 +36,9 @@ async function Specialities() {
         <li key={r.slug} className="flex min-w-0 flex-col rounded-[18px] border border-[#edf0eb] bg-white p-[9px]">
           <Link href={`/specialites/${r.slug}`} aria-label={r.name}>
             {r.imageUrl ? (
-              <ImageWithFallback src={r.imageUrl} alt="" className="h-[130px] w-full rounded-[12px] sm:h-[160px]" />
+              <ImageWithFallback src={r.imageUrl} alt="" className="aspect-[4/3] w-full rounded-[12px] object-contain!" />
             ) : (
-              <span aria-hidden="true" className="grid h-[130px] w-full place-items-center rounded-[12px] bg-gradient-to-br from-[#fff0d5] to-[#f3d49b] text-6xl sm:h-[160px]">{r.icon ?? "🍲"}</span>
+              <span aria-hidden="true" className="grid aspect-[4/3] w-full place-items-center rounded-[12px] bg-gradient-to-br from-[#fff0d5] to-[#f3d49b] text-6xl">{r.icon ?? "🍲"}</span>
             )}
           </Link>
           <div className="flex flex-1 flex-col px-1 pt-3">

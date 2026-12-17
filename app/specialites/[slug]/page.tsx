@@ -50,7 +50,7 @@ async function Detail({ params }: Props) {
       <div className="mt-4 grid items-start gap-6 md:grid-cols-[1fr_1.2fr]">
         <div className="md:sticky md:top-36">
           {recipe.imageUrl ? (
-            <ImageWithFallback src={recipe.imageUrl} alt={recipe.name} className="h-[220px] w-full rounded-[22px] md:h-[340px]" />
+            <ImageWithFallback src={recipe.imageUrl} alt={recipe.name} className="aspect-[4/3] w-full rounded-[22px] object-contain!" />
           ) : (
             <span aria-hidden="true" className="grid h-[180px] w-full place-items-center rounded-[22px] bg-gradient-to-br from-[#fff0d5] to-[#f3d49b] text-8xl md:h-[300px]">{recipe.icon ?? "🍲"}</span>
           )}

@@ -68,7 +68,7 @@ async function Detail({ params }: Props) {
       <p className="text-sm"><Link href="/recettes" className="font-bold underline">← Nos recettes</Link></p>
 
       {recipe.imageUrl ? (
-        <ImageWithFallback src={recipe.imageUrl} alt={recipe.name} className="mt-4 h-[220px] w-full rounded-[22px] sm:h-[380px]" />
+        <ImageWithFallback src={recipe.imageUrl} alt={recipe.name} className="mt-4 aspect-[4/3] w-full rounded-[22px] object-contain!" />
       ) : (
         <span aria-hidden="true" className="mt-4 grid h-[180px] w-full place-items-center rounded-[22px] bg-gradient-to-br from-[#fff0d5] to-[#f3d49b] text-8xl">{recipe.icon ?? "🍲"}</span>
       )}
