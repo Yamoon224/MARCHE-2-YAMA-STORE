@@ -3,6 +3,7 @@ import { connection } from "next/server";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { CountryLabel } from "@/components/CountryLabel";
 import { ImageWithFallback } from "@/components/ImageWithFallback";
 import { RecipeIngredients } from "@/components/recipes/RecipeIngredients";
 import { fetchRecipe } from "@/lib/api/content";
@@ -53,7 +54,7 @@ async function Detail({ params }: Props) {
           ) : (
             <span aria-hidden="true" className="grid h-[180px] w-full place-items-center rounded-[22px] bg-gradient-to-br from-[#fff0d5] to-[#f3d49b] text-8xl md:h-[300px]">{recipe.icon ?? "🍲"}</span>
           )}
-          {recipe.country && <span className="mt-4 inline-block rounded-full bg-[#ffdc37] px-3 py-1 text-sm font-extrabold text-[#154d2b]">{recipe.country.name}</span>}
+          {recipe.country && <span className="mt-4 inline-block rounded-full bg-[#ffdc37] px-3 py-1 text-sm font-extrabold text-[#154d2b]"><CountryLabel name={recipe.country.name} flagUrl={recipe.country.flagUrl} /></span>}
           <h1 className="mt-2 font-display text-3xl font-extrabold">{recipe.name}</h1>
           {recipe.summary && <p className="mt-2 text-sm leading-6 text-muted">{recipe.summary}</p>}
           <Link href={`/recettes/${recipe.slug}`} className="mt-3 inline-block font-extrabold text-brand-green underline">Voir la recette et la préparation →</Link>

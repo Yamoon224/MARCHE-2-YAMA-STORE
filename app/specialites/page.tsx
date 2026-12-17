@@ -1,6 +1,7 @@
 import { connection } from "next/server";
 import Link from "next/link";
 import { Suspense } from "react";
+import { CountryLabel } from "@/components/CountryLabel";
 import { RecipeAddButton } from "@/components/cart/RecipeAddButton";
 import { ImageWithFallback } from "@/components/ImageWithFallback";
 import { fetchRecipes } from "@/lib/api/content";
@@ -41,7 +42,7 @@ async function Specialities() {
             )}
           </Link>
           <div className="flex flex-1 flex-col px-1 pt-3">
-            {r.country && <span className="text-xs font-bold text-muted">{r.country.name}</span>}
+            {r.country && <span className="text-xs font-bold text-muted"><CountryLabel name={r.country.name} flagUrl={r.country.flagUrl} /></span>}
             <h2 className="text-sm font-extrabold leading-tight">
               <Link href={`/specialites/${r.slug}`} className="hover:underline">{r.name}</Link>
             </h2>

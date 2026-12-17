@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Recipe } from "@/lib/catalog/types";
 import { DIFFICULTY_LABEL, durationLabel } from "@/lib/recipes/recipes";
+import { CountryLabel } from "../CountryLabel";
 import { ImageWithFallback } from "../ImageWithFallback";
 
 /** Carte d'une recette : image, pays, titre, résumé, durée et difficulté. */
@@ -15,7 +16,7 @@ export function RecipeCard({ recipe }: { recipe: Recipe }) {
         <span aria-hidden="true" className="grid h-[170px] w-full place-items-center bg-gradient-to-br from-[#fff0d5] to-[#f3d49b] text-6xl">{recipe.icon ?? "🍲"}</span>
       )}
       <div className="flex flex-1 flex-col gap-2 p-4">
-        {recipe.country && <span className="self-start rounded-full bg-[#ffdc37] px-2.5 py-0.5 text-xs font-extrabold text-[#154d2b]">{recipe.country.name}</span>}
+        {recipe.country && <span className="self-start rounded-full bg-[#ffdc37] px-2.5 py-0.5 text-xs font-extrabold text-[#154d2b]"><CountryLabel name={recipe.country.name} flagUrl={recipe.country.flagUrl} /></span>}
         <h3 className="text-base font-extrabold leading-tight">
           {/* Toute la carte est cliquable grâce au pseudo-élément du lien. */}
           <Link href={`/recettes/${recipe.slug}`} className="after:absolute after:inset-0 hover:underline">{recipe.name}</Link>
