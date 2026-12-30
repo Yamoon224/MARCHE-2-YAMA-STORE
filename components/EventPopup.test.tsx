@@ -8,19 +8,17 @@ vi.mock("@/lib/api/client", () => ({ browserApi: () => ({ POST: post }) }));
 
 describe("EventPopup", () => {
   beforeEach(() => {
-    window.sessionStorage.clear();
-    window.localStorage.clear();
     post.mockReset().mockResolvedValue({ response: { ok: true, status: 201 } });
   });
   afterEach(cleanup);
 
-  it("se ferme et ne revient pas pendant la visite", async () => {
+  it("se ferme, puis revient au chargement suivant", async () => {
     render(<EventPopup />);
     await userEvent.click(screen.getByRole("button", { name: "Fermer" }));
     expect(screen.queryByRole("dialog")).toBeNull();
     cleanup();
     render(<EventPopup />);
-    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.queryByRole("dialog")).not.toBeNull();
   });
 
   it("envoie la demande avec l'occasion choisie par la pastille", async () => {

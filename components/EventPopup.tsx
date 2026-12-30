@@ -1,12 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { browserApi } from "@/lib/api/client";
 
-/** Fermé pendant la visite (onglet) ou demande déjà envoyée (durable) : on n'importune plus. */
-const CLOSED_KEY = "event-popup-closed";
-const SENT_KEY = "event-popup-sent";
 /** Pas d'interruption pendant un paiement ou une réinitialisation de mot de passe. */
 const QUIET_PATHS = ["/checkout", "/reset-password"];
 
@@ -22,24 +19,8 @@ type EventType = (typeof TYPES)[number][0];
 const SHORTCUTS: EventType[] = ["tabaski", "ramadan", "bapteme", "autre"];
 
 const field =
-  "mt-1 min-h-11 w-full rounded-lg border border-[#8d8a6e]/60 bg-transparent px-3 py-2 text-base text-[#0f2e1c] outline-none focus:border-[#0f2e1c] sm:text-sm";
-const label = "block text-[13px] font-extrabold text-[#0f2e1c]";
-
-function alreadyDismissed(): boolean {
-  try {
-    return window.sessionStorage.getItem(CLOSED_KEY) !== null || window.localStorage.getItem(SENT_KEY) !== null;
-  } catch {
-    return false;
-  }
-}
-
-function remember(storage: "sessionStorage" | "localStorage", key: string) {
-  try {
-    window[storage].setItem(key, "1");
-  } catch {
-    // Stockage indisponible : le choix vaut pour cette page seulement.
-  }
-}
+  "mt-0.5 h-10 w-full rounded-lg border border-[#8d8a6e]/60 bg-transparent px-2 py-1.5 text-base sm:px-3 text-[#0f2e1c] outline-none placeholder:text-[#0f2e1c]/45 focus:border-[#0f2e1c] sm:text-sm";
+const label = "block min-w-0 text-xs sm:text-[13px] font-extrabold text-[#0f2e1c]";
 
 /** Date du jour au format AAAA-MM-JJ, dans le fuseau du visiteur. */
 function today(): string {
@@ -57,22 +38,41 @@ export function EventPopup() {
 
   useEffect(() => {
     const quiet = QUIET_PATHS.some((p) => window.location.pathname.startsWith(p));
-    // Le stockage du navigateur n'existe pas au rendu serveur : la décision se prend après le montage.
+    // Le chemin se lit dans le navigateur : la décision se prend après le montage.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (!quiet && !alreadyDismissed()) setOpen(true);
+    if (!quiet) setOpen(true);
   }, []);
+
+  const dialogRef = useRef<HTMLDialogElement | null>(null);
+
+  // Jamais de défilement : si la fenêtre est trop basse, le pop-up entier est réduit pour y tenir.
+  const fit = useCallback(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    dialog.style.zoom = "1";
+    const available = window.innerHeight - 24;
+    if (dialog.scrollHeight > available) dialog.style.zoom = String(available / dialog.scrollHeight);
+  }, []);
+
+  // Le contenu change de hauteur avec le message d'erreur ou de confirmation.
+  useEffect(() => {
+    if (!open) return;
+    fit();
+    void document.fonts?.ready.then(fit);
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, [open, error, sent, fit]);
 
   // showModal : arrière-plan inerte, focus retenu dans la fenêtre, touche Échap.
   const show = useCallback((dialog: HTMLDialogElement | null) => {
+    dialogRef.current = dialog;
     if (!dialog || dialog.open) return;
     if (typeof dialog.showModal === "function") dialog.showModal();
     else dialog.setAttribute("open", "");
   }, []);
 
-  function close() {
-    remember("sessionStorage", CLOSED_KEY);
-    setOpen(false);
-  }
+  // Aucune mémorisation : le pop-up revient à chaque chargement du site (pas à chaque changement de page).
+  const close = () => setOpen(false);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -103,7 +103,6 @@ export function EventPopup() {
         const errors = (failure as { errors?: Record<string, string[]> } | undefined)?.errors;
         return setError((response.status === 422 && errors && Object.values(errors)[0]?.[0]) || "Envoi impossible pour le moment. Réessayez dans un instant.");
       }
-      remember("localStorage", SENT_KEY);
       setSent(true);
     } catch {
       setError("Envoi impossible pour le moment. Réessayez dans un instant.");
@@ -120,7 +119,7 @@ export function EventPopup() {
       onClose={close}
       onClick={(e) => e.target === e.currentTarget && close()}
       aria-labelledby="event-popup-title"
-      className="m-auto max-h-[calc(100dvh-24px)] w-[min(1040px,calc(100%-24px))] max-w-none overflow-y-auto rounded-3xl bg-[#fbf3e2] p-0 text-[#0f2e1c] shadow-2xl backdrop:bg-black/55"
+      className="m-auto max-h-none w-[min(1040px,calc(100%-24px))] max-w-none overflow-hidden rounded-3xl bg-[#fbf3e2] p-0 text-[#0f2e1c] shadow-2xl backdrop:bg-black/55"
     >
       <button
         type="button"
@@ -133,10 +132,10 @@ export function EventPopup() {
         </svg>
       </button>
 
-      <div className="grid md:grid-cols-[1.5fr_1fr]">
-        <div className="px-5 pb-5 pt-16 sm:px-8 md:py-6">
-          <p className="mx-auto w-fit rounded-md bg-brand-red px-4 py-1 text-base font-extrabold uppercase text-white">Marché de Yama</p>
-          <h2 id="event-popup-title" className="mt-3 text-center text-2xl font-extrabold sm:text-[32px]">
+      <div className="grid grid-cols-1 md:grid-cols-[1.5fr_1fr]">
+        <div className="min-w-0 px-4 py-4 sm:px-8">
+          <p className="mx-auto w-fit rounded-md bg-brand-red px-3 py-0.5 text-sm font-extrabold uppercase text-white">Marché de Yama</p>
+          <h2 id="event-popup-title" className="mt-2 text-center text-xl font-extrabold sm:text-[28px]">
             Un menu pour votre <span className="underline decoration-brand-red decoration-2 underline-offset-8">événement</span>
           </h2>
 
@@ -150,49 +149,49 @@ export function EventPopup() {
             </div>
           ) : (
             <>
-              <p className="mx-auto mt-4 max-w-md text-center leading-6">
+              <p className="mt-1.5 text-center text-[13px] leading-5 sm:text-sm">
                 Décrivez votre occasion. Notre équipe vous rappelle pour composer votre panier.
               </p>
 
-              <div role="group" aria-label="Occasion" className="mt-4 flex flex-wrap justify-center gap-2 sm:gap-3">
+              <div role="group" aria-label="Occasion" className="mt-3 flex justify-center gap-1.5 sm:gap-3">
                 {TYPES.filter(([value]) => SHORTCUTS.includes(value)).map(([value, text]) => (
                   <button
                     key={value}
                     type="button"
                     aria-pressed={type === value}
                     onClick={() => setType(value)}
-                    className={`min-h-11 rounded-full border-2 border-[#0f2e1c] px-6 text-sm font-extrabold ${type === value ? "bg-[#0f2e1c] text-white" : "hover:bg-[#0f2e1c]/5"}`}
+                    className={`min-h-9 rounded-full border-2 border-[#0f2e1c] px-2.5 text-xs sm:px-6 sm:text-sm font-extrabold ${type === value ? "bg-[#0f2e1c] text-white" : "hover:bg-[#0f2e1c]/5"}`}
                   >
                     {text}
                   </button>
                 ))}
               </div>
 
-              <form onSubmit={submit} noValidate className="mt-4">
-                <div className="grid gap-x-5 gap-y-3 sm:grid-cols-2">
-                  <label className={label}>Nom<input name="name" autoComplete="name" maxLength={120} required className={field} /></label>
-                  <label className={label}>Téléphone<input name="phone" type="tel" autoComplete="tel" maxLength={30} required className={field} /></label>
+              <form onSubmit={submit} noValidate className="mt-3">
+                <div className="grid grid-cols-2 items-end gap-x-3 gap-y-2 sm:gap-x-5">
+                  <label className={label}>Nom<input name="name" autoComplete="name" placeholder="Ex. : Awa Diop" maxLength={120} required className={field} /></label>
+                  <label className={label}>Téléphone<input name="phone" type="tel" placeholder="Ex. : 06 12 34 56 78" autoComplete="tel" maxLength={30} required className={field} /></label>
                   <label className={label}>
                     Type d&apos;événement
                     <select name="event_type" value={type} onChange={(e) => setType(e.target.value as EventType | "")} required className={field}>
-                      <option value="" />
+                      <option value="">Choisissez un type</option>
                       {TYPES.map(([value, text]) => <option key={value} value={value}>{text}</option>)}
                     </select>
                   </label>
                   <label className={label}>Date de l&apos;événement<input name="event_date" type="date" min={today()} required className={field} /></label>
-                  <label className={label}>Nombre de personnes<input name="guests" type="number" inputMode="numeric" min={1} max={10000} required className={field} /></label>
-                  <label className={label}>Budget estimé en € (facultatif)<input name="budget_eur" type="number" inputMode="numeric" min={1} max={1000000} className={field} /></label>
-                  <label className={`${label} sm:col-span-2`}>Plats souhaités et précisions<textarea name="details" rows={3} maxLength={2000} className={field} /></label>
+                  <label className={label}>Nombre de personnes<input name="guests" type="number" placeholder="Ex. : 30" inputMode="numeric" min={1} max={10000} required className={field} /></label>
+                  <label className={label}>Budget en € (facultatif)<input name="budget_eur" type="number" placeholder="Ex. : 300" inputMode="numeric" min={1} max={1000000} className={field} /></label>
+                  <label className={`${label} col-span-2`}>Plats souhaités et précisions<textarea name="details" rows={2} placeholder="Ex. : thiéboudienne, yassa, sans porc" maxLength={2000} className={`${field} scroll-row !h-14 resize-none`} /></label>
                 </div>
                 {/* Champ piège pour les robots, invisible et hors du parcours clavier. */}
                 <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="absolute left-[-9999px]" />
 
-                {error && <p role="alert" className="mt-3 rounded-lg bg-brand-red/10 p-3 text-sm font-bold text-brand-red">{error}</p>}
+                {error && <p role="alert" className="mt-2 rounded-lg bg-brand-red/10 px-3 py-2 text-xs font-bold text-brand-red">{error}</p>}
 
-                <button type="submit" disabled={busy} className="mt-4 min-h-12 w-full rounded-xl bg-brand-red text-xl font-extrabold text-white hover:bg-brand-red-dark disabled:opacity-60">
+                <button type="submit" disabled={busy} className="mt-3 min-h-11 w-full rounded-xl bg-brand-red text-lg font-extrabold text-white hover:bg-brand-red-dark disabled:opacity-60">
                   {busy ? "Envoi…" : "Être rappelé"}
                 </button>
-                <p className="mt-2 text-center text-xs">Vos coordonnées servent à traiter votre demande.</p>
+                <p className="mt-1.5 text-center text-[11px]">Vos coordonnées servent à traiter votre demande.</p>
               </form>
             </>
           )}

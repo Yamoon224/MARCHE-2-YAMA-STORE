@@ -4,6 +4,7 @@ import { CookieBanner } from "@/components/CookieBanner";
 import { EventPopup } from "@/components/EventPopup";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { LiveRefresh } from "@/components/LiveRefresh";
 import { CartProvider } from "@/lib/cart/CartProvider";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
@@ -47,6 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Footer />
           <CookieBanner />
           <EventPopup />
+          <LiveRefresh />
         </CartProvider>
       </body>
     </html>

@@ -4,9 +4,10 @@ import { useState } from "react";
 
 /** Image de l'API ; si elle manque ou ne charge pas, visuel de marque de la maquette (jamais d'emplacement cassé). */
 export function ImageWithFallback({ src, alt = "", className = "" }: { src?: string | null; alt?: string; className?: string }) {
-  const [failed, setFailed] = useState(false);
+  // On retient l'adresse en échec : une image remplacée dans le backoffice est retentée.
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
 
-  if (!src || failed) {
+  if (!src || failedSrc === src) {
     return (
       <div
         aria-hidden="true"
@@ -19,6 +20,6 @@ export function ImageWithFallback({ src, alt = "", className = "" }: { src?: str
 
   return (
     // eslint-disable-next-line @next/next/no-img-element -- images de l'API, domaines inconnus à la compilation
-    <img src={src} alt={alt} loading="lazy" onError={() => setFailed(true)} className={`block bg-[#f4f0e8] object-cover ${className}`} />
+    <img src={src} alt={alt} loading="lazy" onError={() => setFailedSrc(src)} className={`block bg-[#f4f0e8] object-cover ${className}`} />
   );
 }

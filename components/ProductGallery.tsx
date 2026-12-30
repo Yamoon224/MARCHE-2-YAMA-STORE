@@ -7,10 +7,12 @@ import { useRef, useState } from "react";
  * Sans image, un visuel de remplacement évite tout emplacement vide.
  */
 export function ProductGallery({ images, name }: { images: string[]; name: string }) {
-  const [current, setCurrent] = useState(0);
-  const [failed, setFailed] = useState<Record<number, boolean>>({});
+  const [selected, setCurrent] = useState(0);
+  const [failed, setFailed] = useState<Record<string, boolean>>({});
   const touch = useRef<{ x: number; y: number } | null>(null);
   const count = images.length;
+  // La liste peut raccourcir pendant la visite (photo supprimée dans le backoffice).
+  const current = Math.min(selected, Math.max(count - 1, 0));
 
   const go = (n: number) => setCurrent(((n % count) + count) % count);
 
@@ -47,7 +49,7 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
           if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? current + 1 : current - 1);
         }}
       >
-        {failed[current] ? (
+        {failed[images[current]] ? (
           <div className="grid h-full w-full place-items-center text-6xl" aria-hidden="true">
             🛒
           </div>
@@ -57,7 +59,7 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
             key={images[current]}
             src={images[current]}
             alt={count > 1 ? `${name}, photo ${current + 1} sur ${count}` : name}
-            onError={() => setFailed((f) => ({ ...f, [current]: true }))}
+            onError={() => setFailed((f) => ({ ...f, [images[current]]: true }))}
             className="h-full w-full object-cover"
             draggable={false}
           />
