@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { formatMoney } from "@/lib/format";
+import { formatUnitPrice } from "@/lib/format";
 import type { ProductVariant } from "@/lib/catalog/types";
 
 /** « Choisissez votre format » : chaque format est une fiche à part (prix et stock propres), la fiche courante est mise en avant. */
@@ -23,7 +23,7 @@ export function VariantPicker({ variants, currentSlug }: { variants: ProductVari
                 }`}
               >
                 <span>{v.label}</span>
-                <span className="text-xs text-muted">{formatMoney(v.priceMinor)} {v.unit}</span>
+                <span className="text-xs text-muted">{formatUnitPrice(v.priceMinor, v.saleUnit)} {v.unit}</span>
               </Link>
             </li>
           );

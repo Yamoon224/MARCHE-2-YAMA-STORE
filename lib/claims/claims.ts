@@ -1,5 +1,5 @@
 export type Issue = "missing" | "damaged" | "expired" | "non_conforming";
-export type SaleUnit = "piece" | "kg" | "l";
+export type SaleUnit = "piece" | "kg" | "g" | "l";
 
 export const ISSUE_LABEL: Record<Issue, string> = {
   missing: "Article manquant",
@@ -35,7 +35,7 @@ export type DraftLine = {
 export type PhotoLike = { name: string; type: string; size: number };
 
 export function unitSuffix(unit: SaleUnit): string {
-  return unit === "piece" ? "pièce(s)" : unit === "kg" ? "g" : "ml";
+  return unit === "piece" ? "pièce(s)" : unit === "l" ? "ml" : "g";
 }
 
 /** Entier ≥ 1 dans l'unité de base ; `null` si invalide (virgule, texte, zéro, négatif). */

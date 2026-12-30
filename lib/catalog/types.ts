@@ -22,7 +22,7 @@ export type Product = {
   variants?: ProductVariant[];
 };
 
-export type ProductVariant = { slug: string; label: string; priceMinor: number; unit: string };
+export type ProductVariant = { slug: string; label: string; priceMinor: number; unit: string; saleUnit?: string };
 
 export type Category = {
   id: number;

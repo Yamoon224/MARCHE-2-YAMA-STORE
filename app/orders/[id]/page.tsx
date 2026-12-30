@@ -125,7 +125,7 @@ async function OrderDetail({ params, searchParams }: Props) {
               <span>
                 {line.name}{" "}
                 <span className="text-black/50">
-                  ({formatQuantity({ saleUnit: (line.sale_unit ?? "piece") as "piece" | "kg" | "l", quantity: line.quantity })})
+                  ({formatQuantity({ saleUnit: (line.sale_unit ?? "piece") as "piece" | "kg" | "g" | "l", quantity: line.quantity })})
                 </span>
               </span>
               <span>{formatMoney(line.line_total_minor)}</span>

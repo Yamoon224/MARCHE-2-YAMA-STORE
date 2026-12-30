@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { formatMoney } from "@/lib/format";
+import { formatUnitPrice } from "@/lib/format";
 import type { Product } from "@/lib/catalog/types";
 import { AddToCartButton } from "./cart/AddToCartButton";
 import { ImageWithFallback } from "./ImageWithFallback";
@@ -23,7 +23,7 @@ export function ProductList({ id, title, subtitle, products }: { id: string; tit
               </Link>
               {p.description && <small className="line-clamp-2 text-[11px] leading-snug text-muted">{p.description}</small>}
               <span className="text-sm font-extrabold text-brand-red">
-                {formatMoney(p.priceMinor)} <span className="text-[11px] font-normal text-muted">{p.unit}</span>
+                {formatUnitPrice(p.priceMinor, p.saleUnit)} <span className="text-[11px] font-normal text-muted">{p.unit}</span>
               </span>
             </div>
             <AddToCartButton product={p} variant="round" />

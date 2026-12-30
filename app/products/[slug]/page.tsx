@@ -9,7 +9,7 @@ import { ProductGallery } from "@/components/ProductGallery";
 import { VariantPicker } from "@/components/VariantPicker";
 import { fetchCategories, fetchCountries } from "@/lib/api/content";
 import { fetchProduct, fetchRelatedProducts, lookupProduct } from "@/lib/api/products";
-import { formatMoney } from "@/lib/format";
+import { formatUnitPrice } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
 
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const title = `${product.name} - Marché de Yama`;
   const description =
     product.description?.trim() ||
-    `${product.name} à ${formatMoney(product.priceMinor)} ${product.unit}. Retrait gratuit en boutique à Charenton-le-Pont.`;
+    `${product.name} à ${formatUnitPrice(product.priceMinor, product.saleUnit)} ${product.unit}. Retrait gratuit en boutique à Charenton-le-Pont.`;
   const image = galleryOf(product)[0];
   const path = `/products/${product.slug}`;
 
@@ -87,7 +87,7 @@ async function Detail({ params }: { params: Params }) {
       "@type": "Offer",
       url: `${siteUrl()}/products/${product.slug}`,
       priceCurrency: "EUR",
-      price: (product.priceMinor / 100).toFixed(2),
+      price: product.saleUnit === "g" ? (product.priceMinor / 100000).toFixed(5) : (product.priceMinor / 100).toFixed(2),
       availability: product.soldOut ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
       itemCondition: "https://schema.org/NewCondition",
     },
@@ -118,8 +118,8 @@ async function Detail({ params }: { params: Params }) {
             </Link>
           )}
           <p className="font-display text-[28px] font-extrabold text-brand-red sm:text-3xl">
-            {formatMoney(product.priceMinor)} <span className="text-base font-normal text-muted">{product.unit}</span>
-            {promo && <s className="ml-3 text-lg font-normal text-muted">{formatMoney(product.oldPriceMinor!)}</s>}
+            {formatUnitPrice(product.priceMinor, product.saleUnit)} <span className="text-base font-normal text-muted">{product.unit}</span>
+            {promo && <s className="ml-3 text-lg font-normal text-muted">{formatUnitPrice(product.oldPriceMinor!, product.saleUnit)}</s>}
           </p>
           {product.variants && <VariantPicker variants={product.variants} currentSlug={product.slug} />}
           {product.description && <p className="max-w-[60ch] whitespace-pre-line text-[#444b44]">{product.description}</p>}

@@ -76,7 +76,7 @@ export function OrderLookup() {
             {(order.lines ?? []).map((line) => (
               <li key={line.id} className="flex justify-between gap-3">
                 <span className="min-w-0 [overflow-wrap:anywhere]">
-                  {line.name} <span className="text-muted">({formatQuantity({ saleUnit: (line.sale_unit ?? "piece") as "piece" | "kg" | "l", quantity: line.quantity })})</span>
+                  {line.name} <span className="text-muted">({formatQuantity({ saleUnit: (line.sale_unit ?? "piece") as "piece" | "kg" | "g" | "l", quantity: line.quantity })})</span>
                 </span>
                 <span>{formatMoney(line.line_total_minor)}</span>
               </li>

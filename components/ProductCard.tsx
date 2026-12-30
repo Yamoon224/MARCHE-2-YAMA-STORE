@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { formatMoney } from "@/lib/format";
+import { formatUnitPrice } from "@/lib/format";
 import type { Product } from "@/lib/catalog/types";
 import { AddToCartButton } from "./cart/AddToCartButton";
 import { ImageWithFallback } from "./ImageWithFallback";
@@ -26,9 +26,9 @@ export function ProductCard({ product }: { product: Product }) {
           <p className="mt-[3px] line-clamp-2 min-h-[29px] text-[11px] leading-[1.4] text-muted sm:text-xs">{product.description}</p>
         )}
         <p className="my-1.5 flex-1 sm:my-2">
-          <span className="text-sm font-extrabold text-brand-red sm:text-base">{formatMoney(product.priceMinor)}</span>{" "}
+          <span className="text-sm font-extrabold text-brand-red sm:text-base">{formatUnitPrice(product.priceMinor, product.saleUnit)}</span>{" "}
           {product.oldPriceMinor && (
-            <span className="text-xs text-muted line-through">{formatMoney(product.oldPriceMinor)}</span>
+            <span className="text-xs text-muted line-through">{formatUnitPrice(product.oldPriceMinor, product.saleUnit)}</span>
           )}
           <span className="block text-xs text-muted">{product.unit}</span>
         </p>

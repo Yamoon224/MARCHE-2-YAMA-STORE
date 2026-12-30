@@ -7,6 +7,7 @@ type ApiProduct = components["schemas"]["Product"];
 const UNIT_LABEL: Record<ApiProduct["sale_unit"], string> = {
   piece: "la pièce",
   kg: "le kg",
+  g: "le g",
   l: "le litre",
 };
 
@@ -33,7 +34,7 @@ function toProduct(p: ApiProduct): Product {
     saleUnit: p.sale_unit,
     variantLabel: p.variant_label ?? null,
     countryId: p.country_id ?? null,
-    variants: p.variants?.map((v) => ({ slug: v.slug, label: v.label, priceMinor: v.price_minor, unit: UNIT_LABEL[v.sale_unit as ApiProduct["sale_unit"]] ?? "" })),
+    variants: p.variants?.map((v) => ({ slug: v.slug, label: v.label, priceMinor: v.price_minor, unit: UNIT_LABEL[v.sale_unit as ApiProduct["sale_unit"]] ?? "", saleUnit: v.sale_unit })),
   };
 }
 

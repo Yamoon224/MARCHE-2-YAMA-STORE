@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { QUANTITY_STEP, formatQuantity, lineTotalMinor } from "@/lib/cart/cart";
 import { useCart } from "@/lib/cart/CartProvider";
-import { formatMoney } from "@/lib/format";
+import { formatMoney, formatUnitPrice } from "@/lib/format";
 import { ImageWithFallback } from "@/components/ImageWithFallback";
 import { PickupNotice } from "@/components/PickupNotice";
 
@@ -43,7 +43,7 @@ export function CartView() {
                 )}
                 <div className="min-w-0">
                   <p className="font-medium [overflow-wrap:anywhere]">{line.name}</p>
-                  <p className="text-sm text-muted">{formatMoney(line.unitPriceMinor)} {line.saleUnit === "piece" ? "l'unité" : line.saleUnit === "kg" ? "le kg" : "le litre"}</p>
+                  <p className="text-sm text-muted">{formatUnitPrice(line.unitPriceMinor, line.saleUnit)} {line.saleUnit === "piece" ? "l'unité" : line.saleUnit === "g" ? "le g" : line.saleUnit === "kg" ? "le kg" : "le litre"}</p>
                 </div>
               </div>
 

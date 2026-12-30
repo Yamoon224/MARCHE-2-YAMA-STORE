@@ -152,8 +152,8 @@ describe("formats d'un produit", () => {
 
     expect(product?.variantLabel).toBe("Gros 500g");
     expect(product?.variants).toEqual([
-      { slug: "placali-gros", label: "Gros 500g", priceMinor: 500, unit: "la pièce" },
-      { slug: "placali-boules", label: "3 boules moyennes", priceMinor: 450, unit: "la pièce" },
+      { slug: "placali-gros", label: "Gros 500g", priceMinor: 500, unit: "la pièce", saleUnit: "piece" },
+      { slug: "placali-boules", label: "3 boules moyennes", priceMinor: 450, unit: "la pièce", saleUnit: "piece" },
     ]);
   });
 });

@@ -1,4 +1,4 @@
-export type SaleUnit = "piece" | "kg" | "l";
+export type SaleUnit = "piece" | "kg" | "g" | "l";
 
 export type CartLine = {
   productId: number;
@@ -16,8 +16,8 @@ export type Cart = { lines: CartLine[] };
 
 export const EMPTY_CART: Cart = { lines: [] };
 
-/** Pas d'ajout par unité de vente : 1 pièce, 250 g ou 250 ml. */
-export const QUANTITY_STEP: Record<SaleUnit, number> = { piece: 1, kg: 250, l: 250 };
+/** Pas d'ajout par unité de vente : 1 pièce, 250 g (kilo), 100 g (gramme) ou 250 ml. */
+export const QUANTITY_STEP: Record<SaleUnit, number> = { piece: 1, kg: 250, g: 100, l: 250 };
 
 const MAX_LINE_QUANTITY = 1_000_000;
 
@@ -66,7 +66,7 @@ export function toOrderItems(cart: Cart): { product_id: number; quantity: number
 export function formatQuantity(line: Pick<CartLine, "saleUnit" | "quantity">): string {
   if (line.saleUnit === "piece") return `${line.quantity} ${line.quantity > 1 ? "pièces" : "pièce"}`;
 
-  const unit = line.saleUnit === "kg" ? { small: "g", big: "kg" } : { small: "ml", big: "l" };
+  const unit = line.saleUnit === "l" ? { small: "ml", big: "l" } : { small: "g", big: "kg" };
   if (line.quantity < 1000) return `${line.quantity} ${unit.small}`;
 
   return `${(line.quantity / 1000).toLocaleString("fr-FR")} ${unit.big}`;
