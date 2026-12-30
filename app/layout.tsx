@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, Manrope } from "next/font/google";
 import { CookieBanner } from "@/components/CookieBanner";
+import { EventPopup } from "@/components/EventPopup";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { CartProvider } from "@/lib/cart/CartProvider";
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <div className="min-w-0 flex-1">{children}</div>
           <Footer />
           <CookieBanner />
+          <EventPopup />
         </CartProvider>
       </body>
     </html>
